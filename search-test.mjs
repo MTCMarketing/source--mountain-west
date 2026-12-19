@@ -1,0 +1,41 @@
+﻿import {chromium} from 'playwright'
+import assert from 'node:assert/strict'
+import sharp from 'sharp'
+const b=await chromium.launch({channel:'chrome'})
+try{
+for(const width of [390,1360]){
+ const p=await b.newPage({viewport:{width,height:850}})
+ p.setDefaultTimeout(5000)
+ p.on('pageerror',e=>console.log(e.message))
+ await p.goto('http://localhost:4321/',{waitUntil:'networkidle'})
+ const home=p.locator('.finder-home input')
+ await home.fill('alfafa')
+ await p.getByRole('option').first().waitFor()
+ await home.press('ArrowDown');await home.press('Enter')
+ await p.waitForURL('**/product/alfalfa/')
+ await p.waitForLoadState('networkidle')
+ await p.getByRole('button',{name:'Search',exact:true}).click()
+ const header=p.locator('.finder-header input')
+ await header.fill('arncia')
+ assert.equal(await p.locator('.finder-header [role=option]').count(),2)
+ await header.press('Enter')
+ await p.waitForURL('**/shop/?q=arncia')
+ await p.waitForLoadState('networkidle')
+ assert.equal(await p.locator('.product-tile').count(),2)
+ const field=p.locator('.finder-shop input')
+ await field.fill('medicago sativa')
+ await p.locator('.finder-shop [role=option]').waitFor()
+ await sharp(await p.screenshot()).resize(Math.min(width,700)).png().toFile('sources/search-'+width+'.png')
+ await field.press('Escape')
+ await p.locator('input[type=number]').last().fill('10')
+ assert.equal(await p.locator('.product-tile').count(),0)
+ await p.locator('input[type=number]').last().fill('20')
+ assert.equal(await p.locator('.product-tile').count(),1)
+ await field.fill('zzzzzzzz')
+ await p.locator('.suggestions .under').click()
+ await field.fill('root angelica')
+ await field.press('Enter')
+ assert.equal(await p.locator('.product-tile').count(),1)
+ console.log(width,'passed')
+}
+}finally{await b.close()}

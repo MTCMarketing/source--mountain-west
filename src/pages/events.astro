@@ -1,0 +1,23 @@
+﻿---
+import Layout from '../Layout.astro'
+const past=[
+ ['December 5, 2026','ESA Annual Christmas Bazaar','North Elementary School · 290 E 12th N','Local businesses gathered in Mountain Home for the holiday fundraiser from 9 am to 3 pm.','13258-56c55972','Vendors inside North Elementary School'],
+ ['November 28, 2026','Small Business Saturday','170 N Main Street · Mountain Home','Mountain West joined other local businesses in the main hall for Shop Small Saturday.','16909-7b053449','Mountain West products at the market stall'],
+ ['September – October 2026','City View Community Market','Grocery Outlet · Mountain Home','The Friday market brought local vendors together. Mountain West closed out the season in October with culinary products and freeze-dried candy.','city-view','City View Community Market poster']
+]
+---
+<Layout title="Events">
+<section class="wrap beginnings">
+<img src="/walk.webp" alt="Gathering plants on a herb walk"/>
+<div><b>Mountain Home, Idaho</b><h2>Walks, workshops & markets</h2>
+<p>Join Renee and Steven for a guided herb walk or a hands-on workshop in tinctures, lotions and salves. Choose a local walk or ask about exploring farther afield.</p>
+<p>Upcoming market dates haven’t been announced. Get in touch for group availability and meeting locations.</p>
+<div class="actions"><a class="btn" href="/contact/?topic=events">Ask about dates →</a><a class="under" href="/shop/learning/">View classes</a></div>
+</div></section>
+<section class="archive"><div class="wrap"><b>In the community</b><h2>Past events</h2>
+<div class="posts">{past.map(([date,title,place,copy,src,alt])=><section><img src={'/'+src+'.webp'} alt={alt}/><b>{date}</b><h3>{title}</h3><p>{place}</p><p>{copy}</p></section>)}</div></div></section>
+<section class="wrap market"><h2>At the market stall</h2><p>From the Mountain West Products Facebook page</p>
+<div>{[['stall','Outdoor market canopy'],['display','Market display of freeze-dried treats'],['candy','Packaged candy at the booth'],['ice-cream','Freeze-dried ice cream'],['shop-small','Small Business Saturday vendor map'],['summerfest','Pine Summerfest flyer']].map(([src,alt])=><a href={'/'+src+'.webp'}><img loading="lazy" src={'/'+src+'.webp'} alt={alt}/></a>)}</div>
+<a class="under" href="https://www.facebook.com/people/Mountain-West-Products/100088596522919/">Mountain West on Facebook ↗</a>
+</section>
+</Layout>

@@ -1,0 +1,51 @@
+---
+import Layout from '../Layout.astro'
+import {mail} from '../data'
+import {Mail,Phone,MapPin,ArrowUpRight,ArrowRight} from 'lucide-react'
+---
+<Layout title="Contact us">
+<section class="wrap reach">
+<div class="reach-info">
+<b>Mountain West Products</b>
+<h2>Talk to Renee & Steven</h2>
+<p>Ask about a product, request a quote or plan a herb walk with us.</p>
+<a href="tel:+12084902764"><Phone/> 208-490-2764</a>
+<a href={'mailto:'+mail}><Mail/> {mail}</a>
+<a href="https://maps.google.com/?q=Mountain+Home+Idaho" target="_blank" rel="noopener"><MapPin/> Mountain Home, Idaho <ArrowUpRight/></a>
+<iframe title="Map of Mountain Home, Idaho" width="520" height="240" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Mountain+Home%2C+Idaho%2C+USA&z=12&output=embed"></iframe>
+<small>Map shows the city. Please contact us for meeting locations.</small>
+</div>
+<form id="contact-form" class="formbox" data-mail={mail}>
+<h2>How can we help?</h2>
+<fieldset>
+<label>Your name<input name="sender" autocomplete="name" required maxlength="80" pattern=".*\S.*"/></label>
+<label>Email address<input type="email" name="email" autocomplete="email" required maxlength="120"/></label>
+<label>Phone (optional)<input type="tel" name="phone" autocomplete="tel" maxlength="26"/></label>
+<label>Topic<select name="topic"><option value="general">General question</option><option value="order">Order or quote</option><option value="events">Events & walks</option><option value="feedback">Product feedback</option><option value="returns">Return request</option></select></label>
+</fieldset>
+<label>Message<textarea name="message" required minlength="5" maxlength="1000" rows="6" placeholder="For a quote, include product names, sizes and quantities."></textarea></label>
+<p class="muted">Review your message in your email app before sending.</p>
+<button class="btn" type="submit">Open email draft <ArrowRight/></button>
+<div id="draft" hidden><p role="status">If your email app didn’t open, copy the draft and send it to {mail}.</p><textarea aria-label="Email draft" readonly rows="5"></textarea></div>
+</form>
+</section>
+</Layout>
+<script>
+const form=document.querySelector<HTMLFormElement>('#contact-form')!
+const topic=form.querySelector('select')!
+const params=new URLSearchParams(location.search)
+const preset=params.get('topic')
+if(preset&&Array.from(topic.options).some(o=>o.value===preset))topic.value=preset
+const message=form.querySelector('textarea')!
+if(preset==='feedback'&&params.get('item'))message.value='Feedback on '+params.get('item')?.slice(0,80)+' — '
+const draft=document.querySelector<HTMLElement>('#draft')!
+form.addEventListener('input',()=>{draft.hidden=true;message.setCustomValidity(message.value.trim().length>=5?'':'Enter at least five characters.')})
+form.addEventListener('submit',e=>{
+ e.preventDefault()
+ const data=new FormData(form)
+ const body=[message.value.trim(),'',data.get('sender'),data.get('email'),data.get('phone')].filter(x=>x!==null).join('\n')
+ draft.hidden=false
+ draft.querySelector('textarea')!.value=body
+ location.href='mailto:'+form.dataset.mail+'?subject='+encodeURIComponent(topic.selectedOptions[0].text)+'&body='+encodeURIComponent(body)
+})
+</script>

@@ -1,0 +1,24 @@
+﻿---
+import products from './products.json'
+import {categories,paths} from './data'
+import {ChevronRight} from 'lucide-react'
+const {title}=Astro.props
+const [,section,slug]=Astro.url.pathname.split('/')
+const product=section==='product'?products.find(p=>p.slug===slug):null
+const heading=product?categories[product.c]:title
+const Tag=product?'div':'h1'
+const collection=product||section==='shop'&&slug
+---
+<section class="page-top">
+<div class="page-heading">
+<div class="trail" role="navigation" aria-label="Breadcrumb">
+<a href="/">Home</a><ChevronRight/>
+{collection&&<><a href="/shop/">Shop</a><ChevronRight/></>}
+{product&&<><a href={'/shop/'+paths[product.c]+'/'}>{heading}</a><ChevronRight/></>}
+<span aria-current="page">{title}</span></div>
+<Tag class="page-name">{heading}</Tag>
+</div>
+<div class="botanicals" aria-hidden="true">
+<img src="/15478-d66cd6d4.webp" alt=""/><img src="/13584-dc1afccc.webp" alt=""/><img src="/13656-8ba10168.webp" alt=""/>
+</div>
+</section>

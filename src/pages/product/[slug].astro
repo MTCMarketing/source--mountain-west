@@ -1,0 +1,56 @@
+---
+import data from '../../details.json'
+import {money} from '../../commerce'
+import Layout from '../../Layout.astro'
+import {Gallery,Purchase,Reviews,ProductGrid} from '../../Store.jsx'
+import {categories,paths} from '../../data'
+import products from '../../products.json'
+export function getStaticPaths(){return products.map(p=>({params:{slug:p.slug},props:{p}}))}
+const {p}=Astro.props
+const group=products.filter(x=>x.c===p.c)
+const next=group[(group.findIndex(x=>x.slug===p.slug)+1)%group.length]
+const category=categories[p.c],href='/shop/'+paths[p.c]+'/'
+const facts=data[p.slug]
+const descriptions={
+ alfalfa:'Alfalfa is a leafy legume with clusters of purple flowers. The plant contains fiber, minerals and naturally occurring plant compounds. Mountain West offers it as a single-plant tincture.',
+ 'barberry-root':'Barberry is a thorny shrub with bright red berries. This tincture uses the golden yellow root, which contains berberine.',
+ bottles:'Amber glass helps shield light-sensitive contents. Choose the bottle capacity to match your cap or dropper.',
+ caps:'Replacement caps for amber bottles. Select the size of the bottle you want to close.',
+ droppers:'Droppers are sold separately from the capped tinctures. Choose the capacity that matches your bottle.',
+ capsules:'Empty capsules come in packs of 100. Select capsule size 0 or 00.',
+ 'medicine-making':'Explore different ways to prepare herbs and learn how to make tinctures from scratch.',
+ 'lotion-salve':'A hands-on introduction to preparing herbal lotions and salves.',
+ 'custom-formula':'This is a formulation fee in addition to the cost of the tincture.',
+ 'custom-formula-st':'This is a formulation fee in addition to the cost of the tincture.'
+}
+const description=descriptions[p.slug]||[
+ (facts?.title||p.name)+' is part of Mountain West’s single-plant tincture collection.',
+ (facts?.title||p.name)+' belongs to the herbal formula collection. Ask for the current blend ingredients before ordering.',
+ (facts?.title||p.name)+' is a topical preparation from Mountain West’s herbal skin care range.',
+ p.name+' is available in the collection of supplies for preparing herbs at home.',
+ (facts?.title||p.name)+' takes place in the Mountain Home area. Contact the team for meeting points and available dates.',
+ p.name+' is part of Mountain West’s culinary collection.'
+][p.c]
+---
+<Layout title={p.name}>
+
+<section class="wrap">
+
+<div class="detail">
+<Gallery client:load p={p}/>
+<article>
+<b>{['Simple tincture','Herbal formula','Lotions, salves & oils','Accessory','Learning','Culinary'][p.c]}</b>
+<h1>{p.name}</h1>
+{facts?.latin&&<em>{facts.latin}</em>}
+<p>{description}</p>
+<Purchase client:load p={p}/>
+{facts&&<details open class="source-prices"><summary>{p.c===4?'Admission':'Options'} & list prices</summary>
+<dl>{facts.sizes.map((size,i)=><div><dt>{size}</dt><dd>{money(facts.prices[i])}</dd></div>)}</dl>
+{p.c<2&&<p>Each bottle comes with a cap. <a class="under" href="/product/droppers/">Droppers are sold separately.</a></p>}
+</details>}
+<Reviews client:visible p={p}/>
+<details><summary>Ordering information</summary><p>For a quote, <a class="under" href="/contact/?topic=order">send an order request</a> with the product, size and quantity.</p></details>
+<div class="row"><a href={href}>← {category}</a><a href={'/product/'+next.slug+'/'}>Next product →</a></div>
+</article></div></section>
+ <section class="wrap related"><h2>Related products</h2>
+ <ProductGrid client:visible items={[...group,...group].slice(group.indexOf(next),group.indexOf(next)+4)}/></section></Layout>

@@ -1,0 +1,21 @@
+﻿---
+import Layout from '../../Layout.astro'
+import {posts} from '../../posts'
+export function getStaticPaths(){return [undefined,...posts].map(post=>({params:{slug:post?.slug},props:{post}}))}
+const {post}=Astro.props
+---
+<Layout title={post?.title||'Blog'}>
+{post?<article class="wrap reading">
+<a class="under" href="/blog/">← All stories</a>
+<img src={'/'+post.image+'.webp'} alt=""/>
+<b>{post.tag}</b>
+<p>{post.intro}</p>
+{post.sections.map(([heading,body])=><section><h2>{heading}</h2><p>{body}</p></section>)}
+<a class="btn" href={post.href}>{post.cta} →</a>
+</article>:<section class="wrap posts">
+{posts.map(entry=><a href={'/blog/'+entry.slug+'/'}>
+<figure><img src={'/'+entry.image+'.webp'} alt=""/></figure>
+<b>{entry.tag}</b><h2>{entry.title}</h2><p>{entry.intro}</p><span class="under">Read article →</span>
+</a>)}
+</section>}
+</Layout>

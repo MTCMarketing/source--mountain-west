@@ -1,0 +1,3465 @@
+{
+  "alfalfa": {
+    "title": "Alfalfa",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Medicago sativa"
+  },
+  "anemone": {
+    "title": "Anemone",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Anemone tuberosa"
+  },
+  "angelica-root-st": {
+    "title": "Angelica Root ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ],
+    "latin": "Angelica archangelica"
+  },
+  "angelica-seed": {
+    "title": "Angelica Seed",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Angelica archangelica"
+  },
+  "arizona-cypress": {
+    "title": "Arizona Cypress",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Cupressus arizonica"
+  },
+  "arnica": {
+    "title": "Arnica",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Arnica spp."
+  },
+  "arnica-st": {
+    "title": "Arnica ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ],
+    "latin": "Arnica spp."
+  },
+  "ashwagandha": {
+    "title": "Ashwagandha",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Withania somnifera"
+  },
+  "asparagus-root": {
+    "title": "Asparagus",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Asparagus officinalis"
+  },
+  "astragalus": {
+    "title": "Astragalus ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ],
+    "latin": "Astragalus membranaceus"
+  },
+  "balsam-root": {
+    "title": "Balsamroot",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Balsamorhiza sagittata"
+  },
+  "barberry-root": {
+    "title": "Barberry",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Berberis vulgaris"
+  },
+  "barberry-root-st": {
+    "title": "Barberry ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ],
+    "latin": "Berberis vulgaris"
+  },
+  "betony": {
+    "title": "Betony",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Stachys officinalis"
+  },
+  "bilberry": {
+    "title": "Bilberry ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ],
+    "latin": "Vaccinium myrtillus"
+  },
+  "bitter-melon": {
+    "title": "Bitter Melon",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Momordica charantia"
+  },
+  "black-cohosh": {
+    "title": "Black Cohosh ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Actaea racemosa"
+  },
+  "black-walnut-hull": {
+    "title": "Black Walnut",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Juglans nigra"
+  },
+  "blackberry": {
+    "title": "Blackberry",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Rubus spp."
+  },
+  "brigham-tea": {
+    "title": "Brigham Tea",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Ephedra spp."
+  },
+  "bugleweed": {
+    "title": "Bugleweed",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Lycopus virginicus"
+  },
+  "bupleurum": {
+    "title": "Bupleurum ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ],
+    "latin": "Bupleurum chinense"
+  },
+  "burdock-root": {
+    "title": "Burdock",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Arctium lappa"
+  },
+  "calendula": {
+    "title": "Calendula",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Calendula officinalis"
+  },
+  "california-poppy": {
+    "title": "California Poppy",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Eschscholzia californica"
+  },
+  "canadian-fleabane": {
+    "title": "Canadian Fleabane",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Conyza canadensis"
+  },
+  "cascara": {
+    "title": "Cascara Sagrada ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ]
+  },
+  "catnip": {
+    "title": "Catnip",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Nepeta cataria"
+  },
+  "cayenne": {
+    "title": "Cayenne",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Capsicum frutescens"
+  },
+  "cedar-berry": {
+    "title": "Cedar Berry ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ],
+    "latin": "Juniperus monosperma"
+  },
+  "chamomile": {
+    "title": "Chamomile",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Chamaemelum spp."
+  },
+  "chaparral": {
+    "title": "Chaparral",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Larrea tridentata"
+  },
+  "chaste-tree": {
+    "title": "Chaste Tree ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ]
+  },
+  "chickweed": {
+    "title": "Chickweed",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Stellaria media"
+  },
+  "chlorella": {
+    "title": "Chlorella ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ],
+    "latin": "Chlorella pyrenoidosa"
+  },
+  "cilantro": {
+    "title": "Cilantro",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Coriandrum sativum"
+  },
+  "cinnamon-ceylon": {
+    "title": "Cinnamon, Ceylon ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Cinnamomum verum"
+  },
+  "clay-bentonite": {
+    "title": "Clay, Bentonite",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      200,
+      350,
+      600
+    ]
+  },
+  "cleavers": {
+    "title": "Cleavers",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Galium aparine"
+  },
+  "clematis": {
+    "title": "Clematis",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Clematis virginiana"
+  },
+  "clove": {
+    "title": "Clove ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ],
+    "latin": "Syzygium aromaticum"
+  },
+  "comfrey": {
+    "title": "Comfrey Root",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ]
+  },
+  "corn-silk": {
+    "title": "Corn Silk",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Zea mays"
+  },
+  "cottonwood": {
+    "title": "Cottonwood Buds",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Populus spp."
+  },
+  "cramp-bark": {
+    "title": "Crampbark",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Viburnum opulus"
+  },
+  "cranberry": {
+    "title": "Cranberry ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ]
+  },
+  "cranesbill": {
+    "title": "Cranesbill",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Geranium maculatum"
+  },
+  "damiana": {
+    "title": "Damiana ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ],
+    "latin": "Turnera diffusa"
+  },
+  "dandelion-leaf": {
+    "title": "Dandelion Leaf",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Taraxacum officinale"
+  },
+  "dandelion-root": {
+    "title": "Dandelion Root",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Taraxacum officinale"
+  },
+  "desert-willow": {
+    "title": "Desert Willow",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Chilopsis linearis"
+  },
+  "devil-s-claw": {
+    "title": "Devil's Claw ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ],
+    "latin": "Harpagophytum procumbens"
+  },
+  "dill-seed": {
+    "title": "Dill Seed",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Anethum graveolens"
+  },
+  "dill-weed": {
+    "title": "Dill Weed",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Anethum graveolens"
+  },
+  "dong-quai": {
+    "title": "Dong Quai ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ],
+    "latin": "Angelica sinensis"
+  },
+  "echinacea-flower": {
+    "title": "Echinacea Flower",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Echinacea purpurea"
+  },
+  "echinacea-root": {
+    "title": "Echinacea Root",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Echinacea purpurea"
+  },
+  "elderberry": {
+    "title": "Elderberry",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Sambucus nigra"
+  },
+  "elder-flower": {
+    "title": "Elder Flower",
+    "sizes": [
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      2000,
+      3500
+    ],
+    "latin": "Sambucus nigra"
+  },
+  "elder-leaf": {
+    "title": "Elder Leaf",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ]
+  },
+  "elecampane": {
+    "title": "Elecampane",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Inula helenium"
+  },
+  "elephant-tree": {
+    "title": "Elephant Tree",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Bursera microphylla"
+  },
+  "eleutherococcus": {
+    "title": "Eleutherococcus ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ],
+    "latin": "Eleutherococcus senticosus"
+  },
+  "evening-primrose": {
+    "title": "Evening Primrose",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Oenothera biennis"
+  },
+  "eyebright": {
+    "title": "Eyebright ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ],
+    "latin": "Euphrasia officinalis"
+  },
+  "false-solomon-s-seal": {
+    "title": "False Solomon's Seal",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Maianthemum racemosum"
+  },
+  "fennel": {
+    "title": "Fennel",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Foeniculum vulgare"
+  },
+  "fenugreek": {
+    "title": "Fenugreek",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ]
+  },
+  "feverfew": {
+    "title": "Feverfew",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Tanacetum parthenium"
+  },
+  "fireweed": {
+    "title": "Fireweed",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Epilobium angustifolium"
+  },
+  "flax": {
+    "title": "Flax ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ],
+    "latin": "Linum usitatissimum"
+  },
+  "fo-ti": {
+    "title": "Fo Ti ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ],
+    "latin": "Polygonum multiflorum"
+  },
+  "frankincense": {
+    "title": "Frankincense ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ],
+    "latin": "Boswellia spp."
+  },
+  "garlic": {
+    "title": "Garlic",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Allium sativum"
+  },
+  "gentian-st": {
+    "title": "Gentian ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ],
+    "latin": "Gentiana spp."
+  },
+  "ginger": {
+    "title": "Ginger ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ],
+    "latin": "Zingiber officinale"
+  },
+  "ginkgo": {
+    "title": "Ginkgo",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Ginkgo biloba"
+  },
+  "ginseng-panax": {
+    "title": "Ginseng, Panax ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ],
+    "latin": "Panax ginseng"
+  },
+  "goldenrod": {
+    "title": "Goldenrod",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Solidago virgaurea"
+  },
+  "goldenseal": {
+    "title": "Goldenseal ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ],
+    "latin": "Hydrastis canadensis"
+  },
+  "goto-kola": {
+    "title": "Goto Kola",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Centella asiatica"
+  },
+  "grape": {
+    "title": "Grape Leaf",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ]
+  },
+  "gravel-root": {
+    "title": "Gravel Root",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Eupatorium purpureum"
+  },
+  "gumweed": {
+    "title": "Gumweed",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Grindelia spp."
+  },
+  "hawthorn": {
+    "title": "Hawthorn",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Crataegus laevigata"
+  },
+  "hibiscus-nf": {
+    "title": "Hibiscus",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Hibiscus sabdariffa"
+  },
+  "hibiscus": {
+    "title": "Hibiscus ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ],
+    "latin": "Hibiscus sabdariffa"
+  },
+  "hops": {
+    "title": "Hops",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Humulus lupulus"
+  },
+  "horehound": {
+    "title": "Horehound",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Marrubium vulgare"
+  },
+  "horsetail": {
+    "title": "Horsetail",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Equisetum spp."
+  },
+  "hyssop": {
+    "title": "Hyssop",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Hyssopus officinalis"
+  },
+  "japanese-knotweed": {
+    "title": "Japanese Knotweed",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Reynoutria japonica"
+  },
+  "juniper-berry": {
+    "title": "Juniper Berry",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Juniperus communis"
+  },
+  "lemon-balm": {
+    "title": "Lemon Balm",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Melissa officinalis"
+  },
+  "licorice": {
+    "title": "Licorice",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ]
+  },
+  "linden": {
+    "title": "Linden",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Tilia argentum"
+  },
+  "lion-s-mane": {
+    "title": "Lion's Mane",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Hericium erinaceus"
+  },
+  "lobelia-st": {
+    "title": "Lobelia ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ],
+    "latin": "Lobelia inflata"
+  },
+  "lobelia": {
+    "title": "Lobelia",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Lobelia inflata"
+  },
+  "lomatium": {
+    "title": "Lomatium",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Lomatium spp."
+  },
+  "ma-huang": {
+    "title": "Ma Huang",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Ephedra sinica"
+  },
+  "marshmallow": {
+    "title": "Marshmallow Root",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Althaea officinalis"
+  },
+  "milk-thistle": {
+    "title": "Milk Thistle",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ],
+    "latin": "Silybum marianum"
+  },
+  "motherwort": {
+    "title": "Motherwort",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Leonurus cardiaca"
+  },
+  "mullein-leaf": {
+    "title": "Mullein Leaf",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Verbascum thapsus"
+  },
+  "mullein-root": {
+    "title": "Mullein Root",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Verbascum thapsus"
+  },
+  "myrrh": {
+    "title": "Myrrh ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ],
+    "latin": "Commiphora molmol"
+  },
+  "nettle-leaf": {
+    "title": "Nettle Leaf",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Urtica dioica"
+  },
+  "nettle-root": {
+    "title": "Nettle Root",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Urtica dioica"
+  },
+  "nettle-root-st": {
+    "title": "Nettle Root ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ],
+    "latin": "Urtica dioica"
+  },
+  "nettle-seed": {
+    "title": "Nettle Seed",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Urtica dioica"
+  },
+  "oats": {
+    "title": "Oat Straw",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Avena sativa"
+  },
+  "ocotillo": {
+    "title": "Ocotillo Bark",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Fouquieria splendens"
+  },
+  "olive-leaf": {
+    "title": "Olive Leaf ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ],
+    "latin": "Olea europaea"
+  },
+  "oregano": {
+    "title": "Oregano",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Origanum vulgare"
+  },
+  "oregon-grape": {
+    "title": "Oregon Grape",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Mahonia spp."
+  },
+  "osha": {
+    "title": "Osha",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Ligusticum porteri"
+  },
+  "parsley-leaf": {
+    "title": "Parsley Leaf",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Petroselinum crispum"
+  },
+  "parsley-root": {
+    "title": "Parsley Root",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Petroselinum crispum"
+  },
+  "passionflower": {
+    "title": "Passionflower",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Passiflora incarnata"
+  },
+  "pau-d-arco": {
+    "title": "Pau d'Arco ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ],
+    "latin": "Tabebuia spp."
+  },
+  "brown-s-peony": {
+    "title": "Peony, Brown's",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Paeonia brownii"
+  },
+  "peppercorn": {
+    "title": "Peppercorn ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ],
+    "latin": "Piper nigrum"
+  },
+  "peppermint-poleo": {
+    "title": "Peppermint, Poleo",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Mentha canadensis"
+  },
+  "pine-sugar": {
+    "title": "Pine, Sugar",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Pinus lambertiana"
+  },
+  "plantain": {
+    "title": "Plantain",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Plantago spp."
+  },
+  "psyllium": {
+    "title": "Psyllium",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      200,
+      400,
+      800
+    ],
+    "latin": "Plantago asiatica"
+  },
+  "puncture-vine": {
+    "title": "Puncture Vine",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Tribulus terrestris"
+  },
+  "raspberry-leaf": {
+    "title": "Raspberry Leaf",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Rubus idaeus"
+  },
+  "red-clover": {
+    "title": "Red Clover",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Trifolium pratense"
+  },
+  "red-dock": {
+    "title": "Red Dock",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Rumex spp."
+  },
+  "red-root": {
+    "title": "Red Root",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Ceanothus americanus"
+  },
+  "rehmannia": {
+    "title": "Rehmannia ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ],
+    "latin": "Rehmannia spp."
+  },
+  "rose-hips": {
+    "title": "Rose Hips",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Rosa spp."
+  },
+  "rosemary": {
+    "title": "Rosemary",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Rosmarinus officinalis"
+  },
+  "russian-olive": {
+    "title": "Russian Olive",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Elaeagnus angustifolia"
+  },
+  "sage": {
+    "title": "Sage",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Salvia officinalis"
+  },
+  "saint-john-s-wort": {
+    "title": "Saint John's Wort",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Hypericum perforatum"
+  },
+  "saint-john-s-wort-st": {
+    "title": "Saint John's Wort ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ],
+    "latin": "Hypericum perforatum"
+  },
+  "sarsaparilla": {
+    "title": "Sarsaparilla ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ],
+    "latin": "Smilax aristolochiifolia"
+  },
+  "saw-palmetto": {
+    "title": "Saw Palmetto ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ],
+    "latin": "Serenoa repens"
+  },
+  "schisandra": {
+    "title": "Schisandra ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ],
+    "latin": "Schisandra chinensis"
+  },
+  "shepherd-s-purse": {
+    "title": "Shepherd's Purse",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ]
+  },
+  "silk-tassel": {
+    "title": "Silk Tassel",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Garrya spp."
+  },
+  "skullcap": {
+    "title": "Skullcap",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Scutellaria lateriflora"
+  },
+  "spikenard": {
+    "title": "Spikenard",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Aralia racemosa"
+  },
+  "storksbill": {
+    "title": "Storksbill",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Erodium cicutarium"
+  },
+  "teasel": {
+    "title": "Teasel",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Dipsacus asperoides"
+  },
+  "turmeric": {
+    "title": "Turmeric",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ],
+    "latin": "Curcuma longa"
+  },
+  "uva-ursi": {
+    "title": "Uva Ursi ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ]
+  },
+  "valerian": {
+    "title": "Valerian",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Valeriana officinalis"
+  },
+  "valerian-st": {
+    "title": "Valerian ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ],
+    "latin": "Valeriana officinalis"
+  },
+  "verbena": {
+    "title": "Verbena",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Verbena officinalis"
+  },
+  "wild-bergamot": {
+    "title": "Wild Bergamot",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Monarda fistulosa"
+  },
+  "wild-cherry": {
+    "title": "Wild Cherry",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ]
+  },
+  "wild-cherry-st": {
+    "title": "Wild Cherry ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ]
+  },
+  "wild-lettuce": {
+    "title": "Wild Lettuce",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Lactuca virosa"
+  },
+  "willow": {
+    "title": "Willow Bark",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Salix spp."
+  },
+  "wormwood": {
+    "title": "Wormwood",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Artemisia absinthium"
+  },
+  "yarrow": {
+    "title": "Yarrow",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Achillea millefolium"
+  },
+  "yarrow-root": {
+    "title": "Yarrow Root",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Achillea millefolium"
+  },
+  "yellow-dock": {
+    "title": "Yellow Dock",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Rumex crispus"
+  },
+  "yerba-mansa": {
+    "title": "Yerba Mansa",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Anemopsis californica"
+  },
+  "yucca-root": {
+    "title": "Yucca",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ],
+    "latin": "Yucca filamentosa"
+  },
+  "blood-bleeding": {
+    "title": "Blood - Bleeding",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1500,
+      2500,
+      4000
+    ]
+  },
+  "blood-pressure-h": {
+    "title": "Blood - Pressure H",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1500,
+      2500,
+      4000
+    ]
+  },
+  "blood-pressure-h-st": {
+    "title": "Blood - Pressure H ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1300,
+      2300,
+      3800
+    ]
+  },
+  "blood-sugar-support": {
+    "title": "Blood - Sugar Support ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1300,
+      2300,
+      3800
+    ]
+  },
+  "brain-nerve-my-grane": {
+    "title": "Brain & Nerve - My Grane ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1300,
+      2300,
+      3800
+    ]
+  },
+  "brain-nerve-rest-support": {
+    "title": "Brain & Nerve - Rest Support",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1500,
+      2500,
+      4000
+    ]
+  },
+  "brain-nerve-rest-support-st": {
+    "title": "Brain & Nerve - Rest Support ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1300,
+      2300,
+      3800
+    ]
+  },
+  "brain-nerve-memory": {
+    "title": "Brain & Nerve - Support ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1300,
+      2300,
+      3800
+    ]
+  },
+  "female-cycle-support": {
+    "title": "Female - Cycle Support ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1300,
+      2300,
+      3800
+    ]
+  },
+  "female-meno": {
+    "title": "Female - Meno Support",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1500,
+      2500,
+      4000
+    ]
+  },
+  "female-meno-st": {
+    "title": "Female - Meno Support ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1500,
+      2500,
+      4000
+    ]
+  },
+  "female-mommy-restore": {
+    "title": "Female - Mommy Restore",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1500,
+      2500,
+      4000
+    ]
+  },
+  "female-vitality-libido": {
+    "title": "Female - Vitality/Libido ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1300,
+      2300,
+      3800
+    ]
+  },
+  "gi-candida": {
+    "title": "GI - Candida ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1300,
+      2300,
+      3800
+    ]
+  },
+  "digest-assist": {
+    "title": "GI - Digest Assist ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1300,
+      2300,
+      3800
+    ]
+  },
+  "gi-loose-stools": {
+    "title": "GI - Loose Stools",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1500,
+      2500,
+      4000
+    ]
+  },
+  "gi-loose-stools-st": {
+    "title": "GI - Loose Stools ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1300,
+      2300,
+      3800
+    ]
+  },
+  "gi-pare-o-site": {
+    "title": "GI - Pare O' Site",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1500,
+      2500,
+      4000
+    ]
+  },
+  "gi-pare-o-site-st": {
+    "title": "GI - Pare O' Site ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1300,
+      2300,
+      3800
+    ]
+  },
+  "gi-pare-o-site-cleanse-kit": {
+    "title": "GI - Pare O' Site Cleanse Kit",
+    "sizes": [
+      "Child",
+      "Teen",
+      "Adult"
+    ],
+    "prices": [
+      2500,
+      3500,
+      5000
+    ]
+  },
+  "gi-pare-o-site-cleanse-kit-st": {
+    "title": "GI - Pare O' Site Cleanse Kit ST",
+    "sizes": [
+      "Child",
+      "Teen",
+      "Adult"
+    ],
+    "prices": [
+      2500,
+      3500,
+      5000
+    ]
+  },
+  "gi-stone-brealker": {
+    "title": "GI - Stone Breaker ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1300,
+      2300,
+      3800
+    ]
+  },
+  "custom-formula": {
+    "title": "Custom Formula",
+    "sizes": [
+      "Nature Fresh fee"
+    ],
+    "prices": [
+      1500
+    ]
+  },
+  "custom-formula-st": {
+    "title": "Custom Formula",
+    "sizes": [
+      "Standard fee"
+    ],
+    "prices": [
+      1300
+    ]
+  },
+  "gland-adrenal": {
+    "title": "Gland - Adrenal Support ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1300,
+      2300,
+      3800
+    ]
+  },
+  "gland-lymph-along": {
+    "title": "Gland - Lymph Along ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1300,
+      2300,
+      3800
+    ]
+  },
+  "gland-prostate": {
+    "title": "Gland - Prostate Support ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1300,
+      2300,
+      3800
+    ]
+  },
+  "immunity-automune": {
+    "title": "Immunity - Automune ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1300,
+      2300,
+      3800
+    ]
+  },
+  "immunity-booster": {
+    "title": "Immunity - Booster ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1300,
+      2300,
+      3800
+    ]
+  },
+  "bug-fighter": {
+    "title": "Immunity - Bug Fighter ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1300,
+      2300,
+      3800
+    ]
+  },
+  "cold-crush": {
+    "title": "Immunity - Cold Crush",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1500,
+      2500,
+      4000
+    ]
+  },
+  "immunity-floo-support": {
+    "title": "Immunity - Floo Support ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1300,
+      2300,
+      3800
+    ]
+  },
+  "immunity-virid": {
+    "title": "Immunity - ViRid",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1500,
+      2500,
+      4000
+    ]
+  },
+  "liver-antiox": {
+    "title": "Liver - AntiOx",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1500,
+      2500,
+      4000
+    ]
+  },
+  "liver-balance": {
+    "title": "Liver - Balance ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1300,
+      2300,
+      3800
+    ]
+  },
+  "male-vitality-libido": {
+    "title": "Male - Vitality/Libido ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1300,
+      2300,
+      3800
+    ]
+  },
+  "respiratory-breathe-easy": {
+    "title": "Respiratory - Breathe Easy ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1300,
+      2300,
+      3800
+    ]
+  },
+  "respiratory-cauf": {
+    "title": "Respiratory - Cauf",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1500,
+      2500,
+      4000
+    ]
+  },
+  "respiratory-cauf-st": {
+    "title": "Respiratory - Cauf ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1300,
+      2300,
+      3800
+    ]
+  },
+  "respiratory-expel": {
+    "title": "Respiratory - Expel",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1500,
+      2500,
+      4000
+    ]
+  },
+  "respiratory-expel-1": {
+    "title": "Respiratory - Expel+",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1500,
+      2500,
+      4000
+    ]
+  },
+  "respiratory-expel-1-st": {
+    "title": "Respiratory - Expel+ ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1300,
+      2300,
+      3800
+    ]
+  },
+  "respiratory-open-lungs": {
+    "title": "Respiratory - Open Lungs",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1500,
+      2500,
+      4000
+    ]
+  },
+  "respiratory-open-lungs-st": {
+    "title": "Respiratory - Open Lungs ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1300,
+      2300,
+      3800
+    ]
+  },
+  "skin-fungal": {
+    "title": "Skin - Fungal",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1500,
+      2500,
+      4000
+    ]
+  },
+  "skin-poultice": {
+    "title": "Skin - Poultice ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1300,
+      2300,
+      3800
+    ]
+  },
+  "structure-bite-sting": {
+    "title": "Structure - Bite & Sting",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1500,
+      2500,
+      4000
+    ]
+  },
+  "structure-gum-support": {
+    "title": "Structure - Gum Support ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1300,
+      2300,
+      3800
+    ]
+  },
+  "structure-metals": {
+    "title": "Structure - Metals ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1300,
+      2300,
+      3800
+    ]
+  },
+  "structure-mobility-support": {
+    "title": "Structure - Mobility Support ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1300,
+      2300,
+      3800
+    ]
+  },
+  "structure-pane-release": {
+    "title": "Structure - Pane Release",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1500,
+      2500,
+      4000
+    ]
+  },
+  "structure-pane-release-st": {
+    "title": "Structure - Pane Release ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1300,
+      2300,
+      3800
+    ]
+  },
+  "structure-restore": {
+    "title": "Structure - Restore",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1500,
+      2500,
+      4000
+    ]
+  },
+  "structure-spazms": {
+    "title": "Structure - Spazms",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1500,
+      2500,
+      4000
+    ]
+  },
+  "structure-spazms-st": {
+    "title": "Structure - Spazms ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1300,
+      2300,
+      3800
+    ]
+  },
+  "urinary-bladder-support": {
+    "title": "Urinary - Bladder Support ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1300,
+      2300,
+      3800
+    ]
+  },
+  "urinary-gout": {
+    "title": "Urinary - G. O. U. T. ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1300,
+      2300,
+      3800
+    ]
+  },
+  "urinary-rock-crusher": {
+    "title": "Urinary - Rock Crusher ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1300,
+      2300,
+      3800
+    ]
+  },
+  "urinary-uti": {
+    "title": "Urinary - UTI ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1300,
+      2300,
+      3800
+    ]
+  },
+  "herbal-lotion": {
+    "title": "Herbal Lotion",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      800,
+      1500,
+      2800
+    ]
+  },
+  "herbal-lotion-lavender": {
+    "title": "Herbal Lotion - Lavender",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      800,
+      1500,
+      2800
+    ]
+  },
+  "herbal-lotion-orange": {
+    "title": "Herbal Lotion - Sweet Orange",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      800,
+      1500,
+      2800
+    ]
+  },
+  "skin-fungal-lotion": {
+    "title": "Herbal Lotion - Fungal",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      800,
+      1500,
+      2800
+    ]
+  },
+  "herbal-salve": {
+    "title": "Herbal Salve",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      700,
+      1300,
+      2500
+    ]
+  },
+  "herbal-salve-peppermint": {
+    "title": "Herbal Salve - Peppermint",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      800,
+      1500,
+      2800
+    ]
+  },
+  "bottles": {
+    "title": "Amber Bottles",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      50,
+      75,
+      100
+    ]
+  },
+  "caps": {
+    "title": "Caps",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      50,
+      50,
+      75
+    ]
+  },
+  "droppers": {
+    "title": "Droppers",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      50,
+      50,
+      75
+    ]
+  },
+  "capsules": {
+    "title": "Capsules",
+    "sizes": [
+      "Size 0 � 100 capsules",
+      "Size 00 � 100 capsules"
+    ],
+    "prices": [
+      300,
+      350
+    ]
+  },
+  "bees-wax": {
+    "title": "Bees Wax",
+    "sizes": [
+      "1 oz"
+    ],
+    "prices": [
+      100
+    ]
+  },
+  "medicine-making": {
+    "title": "Medicine Making Workshop",
+    "sizes": [
+      "Individual",
+      "With spouse",
+      "With friend"
+    ],
+    "prices": [
+      2500,
+      3500,
+      4500
+    ]
+  },
+  "lotion-salve": {
+    "title": "Lotion/Salve Workshop",
+    "sizes": [
+      "Individual",
+      "With spouse",
+      "With friend"
+    ],
+    "prices": [
+      2500,
+      3500,
+      4500
+    ]
+  },
+  "home-walk": {
+    "title": "Home Herb Walk",
+    "sizes": [
+      "Individual",
+      "With spouse",
+      "With friend"
+    ],
+    "prices": [
+      2500,
+      3500,
+      4500
+    ]
+  },
+  "remote-walk": {
+    "title": "Remote Herb Walk",
+    "sizes": [
+      "Individual",
+      "With spouse",
+      "With friend"
+    ],
+    "prices": [
+      3500,
+      4500,
+      6500
+    ]
+  },
+  "wildcrafting-walk": {
+    "title": "Wildcrafting Herb Walk",
+    "sizes": [
+      "Individual",
+      "With spouse",
+      "With friend"
+    ],
+    "prices": [
+      3500,
+      4500,
+      6500
+    ]
+  },
+  "cayenne-culinary": {
+    "title": "Cayenne",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ]
+  },
+  "chamomile-culinary": {
+    "title": "Chamomile",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ]
+  },
+  "cilantro-culinary": {
+    "title": "Cilantro",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ]
+  },
+  "cinnamon-ceylon-culinary": {
+    "title": "Cinnamon, Ceylon ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ]
+  },
+  "clove-culinary": {
+    "title": "Clove ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ]
+  },
+  "cranberry-culinary": {
+    "title": "Cranberry ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ]
+  },
+  "dill-seed-culinary": {
+    "title": "Dill Seed",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ]
+  },
+  "dill-weed-culinary": {
+    "title": "Dill Weed",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ]
+  },
+  "fennel-culinary": {
+    "title": "Fennel",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ]
+  },
+  "garlic-culinary": {
+    "title": "Garlic",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ]
+  },
+  "ginger-culinary": {
+    "title": "Ginger ST",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ]
+  },
+  "lemon-balm-culinary": {
+    "title": "Lemon Balm",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ]
+  },
+  "licorice-culinary": {
+    "title": "Licorice",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ]
+  },
+  "peppermint-poleo-culinary": {
+    "title": "Peppermint, Poleo",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ]
+  },
+  "rosemary-culinary": {
+    "title": "Rosemary",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ]
+  },
+  "sage-culinary": {
+    "title": "Sage",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1200,
+      2000,
+      3500
+    ]
+  },
+  "turmeric-culinary": {
+    "title": "Turmeric",
+    "sizes": [
+      "1 oz",
+      "2 oz",
+      "4 oz"
+    ],
+    "prices": [
+      1000,
+      1800,
+      3300
+    ]
+  }
+}

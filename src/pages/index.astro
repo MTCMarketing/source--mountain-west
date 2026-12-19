@@ -1,0 +1,61 @@
+﻿---
+import {Hero,Newsletter} from '../Home.jsx'
+import {ProductSearch} from '../Search.jsx'
+import Community from '../Community.astro'
+import Layout from '../Layout.astro'
+import {categories,paths} from '../data'
+import products from '../products.json'
+import {ProductGrid} from '../Store.jsx'
+import {ArrowRight,ArrowUpRight,MapPin,Sprout,Leaf,BookOpen,Search} from 'lucide-react'
+const picks=['alfalfa','angelica-seed','arnica','anemone'].map(slug=>products.find(p=>p.slug===slug))
+const questions=[
+['What’s the difference between a simple tincture and a formula?','A simple tincture features one plant. A formula combines several botanicals. For the full ingredient list of a particular blend, contact Renee and Steven.'],
+['How do I place an order?','Add items to your cart and prepare a quote request. Send it through your email app. The team will confirm pricing and shipping.'],
+['Do tinctures come with droppers?','Tinctures come with caps. You can add droppers separately from the Accessories collection.'],
+['Can I visit in person?','Meet us at local markets or join a guided herb walk near Mountain Home, Idaho. Check Events for details and contact us for upcoming dates.']
+]
+---
+<Layout title="Home">
+<Hero client:load/>
+<section class="values" aria-label="About Mountain West">
+{[[MapPin,'Idaho roots','Established in 2019','/about/'],[Sprout,'Homegrown herbs','From our own garden','/about/'],[Leaf,'Wildcrafted plants','Gathered by hand','/shop/simple-tinctures/'],[BookOpen,'Learn with us','Herb walks & workshops','/events/']].map(([Icon,title,text,url])=>
+<a href={url}><Icon/><span>{title}<small>{text}</small></span></a>)}
+</section>
+<section class="wrap categories">
+<div class="section-head">
+<h2>Shop by category</h2>
+<ProductSearch client:load/>
+
+</div>
+<div class="grid">{categories.map((name,i)=><a class="card" href={'/shop/'+paths[i]+'/'}><figure><img src={'/cat'+i+'.webp'} alt=""/></figure><span>{name}</span><small>Shop now <ArrowUpRight/></small></a>)}</div>
+</section>
+<section class="spotlight">
+<div class="wrap">
+<div class="section-head"><div><b>Featured products</b><h2>Explore simple tinctures</h2></div><a class="under" href="/shop/simple-tinctures/">All tinctures <ArrowRight/></a></div>
+<ProductGrid items={picks} client:visible/>
+</div>
+</section>
+<section class="wrap extras"><div class="section-head"><div><b>Botanical collection</b><h2>Roots, leaves & berries</h2></div><a class="under" href="/shop/">All products →</a></div>
+<ProductGrid client:visible items={products.filter(p=>['barberry-root','arizona-cypress','ashwagandha','astragalus'].includes(p.slug))}/></section>
+<section class="deal"><div><b>Mountain Home, Idaho</b><h2>Find us at the market</h2><p>See our local events and photos from the community.</p></div><a class="btn" href="/events/">View events <ArrowRight/></a></section>
+<section class="wrap extras"><div class="section-head"><div><b>Explore the collection</b><h2>More single herbs</h2></div><a class="under" href="/shop/">Browse shop →</a></div>
+<ProductGrid client:visible items={products.filter(p=>['calendula','dandelion-root','chamomile','elderberry'].includes(p.slug))}/></section>
+<section class="wrap growers">
+<img loading="lazy" src="/herbalists.webp" alt="Renee and Steven Feil together in their garden"/>
+<div><b>Our story</b><h2>Meet Renee & Steven</h2>
+<p>Our first tinctures were for our own family. When friends began asking for them too, we started Mountain West Products in Mountain Home, Idaho, in 2019.</p>
+<p>Today, you can find us tending our garden, gathering plants and sharing what we’ve learned on local herb walks.</p>
+<a class="under" href="/about/">Read our story <ArrowRight/></a></div>
+</section>
+<section class="field"><div class="wrap"><b>Learn with us</b><h2>From the field to the workshop</h2>
+<p>Walk with our herbalists, learn to make a salve or meet us at a local market.</p>
+<a class="btn" href="/events/">Explore events <ArrowRight/></a></div></section>
+<section class="wrap answers">
+<div><b>Before you order</b><h2>Common questions</h2><a class="under" href="/contact/">Get in touch <ArrowRight/></a></div>
+<div>{questions.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div>
+</section>
+<Community/>
+<Newsletter client:visible/>
+</Layout>
+
+

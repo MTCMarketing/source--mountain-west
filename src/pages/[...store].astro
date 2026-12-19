@@ -1,0 +1,33 @@
+---
+import Layout from '../Layout.astro'
+import {Cart,Checkout,Confirmation} from '../Cart.jsx'
+import {Wishlist} from '../Store.jsx'
+
+export function getStaticPaths(){
+ return Object.entries({cart:'Shopping cart',checkout:'Review your order',confirmation:'Order requests',wishlist:'Wishlist',privacy:'Privacy policy',terms:'Terms and conditions',shipping:'Shipping policy',returns:'Returns and refunds'}).map(([store,title])=>({params:{store},props:{title}}))
+}
+const {title}=Astro.props
+const page=Astro.params.store
+---
+<Layout title={title}>
+
+<section class="wrap">
+{page==='cart'&&<Cart client:load/>}
+{page==='checkout'&&<Checkout client:load/>}
+{page==='confirmation'&&<Confirmation client:load/>}
+{page==='wishlist'&&<Wishlist client:load/>}
+<div class="policy">
+{page==='privacy'&&<>
+<h2>Your data in this preview</h2>
+<p>Cart and wishlist items stay in this browser’s local storage. Clear site data in your browser to remove them. Search terms and filters appear in the page URL.</p>
+<p>Order requests are prepared in your browser and sent through your email app. We do not save checkout addresses or collect card numbers.</p>
+<p>Contact and newsletter requests use your email app. The map on the contact page is provided by Google Maps, which receives connection information when it loads. Your email provider handles any message you choose to send. External websites and messaging services have their own policies.</p></>}
+{page==='terms'&&<>
+<h2>Using this storefront</h2><p>Catalog prices exclude shipping and any applicable taxes. Availability and the final amount are confirmed by email. Preparing an order request does not take payment.</p>
+<p>To order, <a href="/contact/?topic=order">request a quote</a> and confirm product details, shipping and payment directly with Mountain West Products.</p></>}
+{page==='shipping'&&<>
+<h2>Request a shipping quote</h2><p>Include the product name, size and quantity in your <a href="/contact/?topic=order">order request</a>. Mountain West will confirm shipping charges in your quote before arranging payment. Contact the team for dispatch dates and delivery options.</p></>}
+{page==='returns'&&<>
+<h2>Received an incorrect item?</h2><p>Mountain West’s return policy allows returns within 30 days when the wrong item was sent. Keep the item unused in its original condition and retain proof of purchase.</p>
+<p><a href="/contact/">Contact the team</a> for return instructions. Refunds are processed within 5–7 business days after the returned item arrives.</p></>}
+</div></section></Layout>

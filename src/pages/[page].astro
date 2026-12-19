@@ -1,0 +1,18 @@
+---
+import Layout from '../Layout.astro'
+
+export function getStaticPaths(){return ['faq'].map(page=>({params:{page}}))}
+const page=Astro.params.page
+const title={events:'Events',faq:'Frequently asked questions'}[page]
+---
+<Layout title={title}>
+<section class="wrap detail info">
+<img src={'/'+({events:'cat4',faq:'cat3'}[page])+'.webp'} alt=""/>
+<article>
+<b>Mountain Home, Idaho</b>
+{page==='faq'&&<>
+<details open><summary>How do I order?</summary><p>For a quote, <a class="under" href="/contact/?topic=order">send an order request</a> with product names, sizes and quantities.</p></details>
+<details><summary>Do tinctures include droppers?</summary><p>They come with caps. You can add droppers separately in <a class="under" href="/shop/accessories/">Accessories</a>.</p></details>
+<details><summary>Where can I meet you?</summary><p>We attend local markets and lead herb walks in the Mountain Home area. Visit <a class="under" href="/events/">Events</a> for details.</p></details>
+<a class="btn" href="/contact/">Ask a question →</a></>}
+</article></section></Layout>

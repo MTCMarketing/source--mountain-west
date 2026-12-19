@@ -1,0 +1,35 @@
+﻿---
+import {ThumbsUp,ThumbsDown,ArrowUpRight} from 'lucide-react'
+const feedback=[
+ {name:'Jordan Lea Cross',date:'December 30, 2025',positive:true,text:'love the wide variety of products and tinctures available!'},
+ {name:'Caley Pritchett',date:'June 4, 2025',positive:true,text:'Loved the tincture! … Thank you so much! Highly recommend these lovely folks!'},
+ {name:'Vince Norman',date:'January 13, 2025',positive:false,text:'Vince raised concerns about how women were treated online.'},
+ {name:'Willie Perritt',date:'',positive:false,text:'Willie objected to the views he attributed to the owner.'}
+]
+---
+<section class="community wrap" id="reviews" aria-labelledby="community-heading">
+<div class="section-head"><div><b>Community feedback</b><h2 id="community-heading">Reviews from Facebook</h2></div>
+<a class="under" href="https://www.facebook.com/people/Mountain-West-Products/100088596522919/" target="_blank" rel="noopener">Visit Facebook <ArrowUpRight/></a></div>
+<div class="review-list">{feedback.map(({name,date,positive,text})=>{
+ const Icon=positive?ThumbsUp:ThumbsDown
+ return <article class="review-note">
+ <div class="review-author"><span aria-hidden="true">{name.split(' ').map(x=>x[0]).join('')}</span><div><strong>{name}</strong><small>{date||'Facebook review'}</small></div></div>
+ <div class:list={['recommendation',{critical:!positive}]}><Icon/>{positive?'Recommends':'Doesn’t recommend'}</div>
+ <p>{positive?'“'+text+'”':text}</p>
+ <small>{positive?'Review excerpt':'Review summary'}</small>
+ </article>
+})}</div>
+</section>
+<style>
+.review-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.review-note{display:flex;flex-direction:column;border:1px solid #dedbc9;background:#fffdf8;border-radius:14px;padding:22px;font-size:15px}
+.review-author,.recommendation{display:flex;align-items:center;gap:10px}
+.review-author span{display:grid;place-items:center;background:#e6ead9;border-radius:50%;height:40px;width:40px;flex:none;font:500 15px var(--serif)}
+small{display:block;font-size:12px;color:#636959}
+.recommendation{font-size:12px;font-weight:650;color:#335938;margin-top:20px;gap:6px}
+.critical{color:#904925}
+.review-note p{line-height:1.55;margin:10px 0 18px}
+.review-note>small{margin-top:auto}
+@media(max-width:1050px){.review-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.review-list{grid-template-columns:1fr}.review-note{padding:18px}}
+</style>

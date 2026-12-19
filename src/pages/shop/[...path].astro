@@ -1,0 +1,9 @@
+---
+import Layout from '../../Layout.astro'
+import {Catalog} from '../../Catalog.jsx'
+import {categories,paths} from '../../data'
+export function getStaticPaths(){return [undefined,...paths].map(path=>({params:{path}}))}
+const category=paths.indexOf(Astro.params.path)
+const title=categories[category]||'All products'
+---
+<Layout title={title}><Catalog client:load category={category}/></Layout>
