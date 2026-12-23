@@ -1,0 +1,92 @@
+/* Odoo 15 inventory, scaled for the width of the desktop viewport. */
+.classic{--top:#714b67;--accent:#017e84;--wash:#f5f6f8;--line:#d6d9dc;--pad:1em;--ink:#343a40;--muted:#555b62;--tint:#e9ecef;font:clamp(13px,.87vw,17px)/1.5 Arial,sans-serif}
+.classic header{height:3.1em;gap:0;padding:0 .75em;border-bottom:1px solid #4b3245}
+.classic header .brand{font-size:1.36em;font-weight:500;gap:.85em}
+.classic header .brand svg{width:1em;height:1em;fill:white}
+.classic header>.active,.classic .od-nav{font-size:.94em;background:none}
+.classic .od-nav>button,.classic header>.active{padding:.8em .95em}
+.classic .od-nav .choices{color:var(--ink)}
+.classic .od-nav .choices button:hover{background:var(--tint);color:var(--ink)}
+.classic .switch button{font-size:12px;padding:4px 7px}
+.classic .company{font-size:.94em;margin:0 1em}
+.classic .avatar{width:2em;height:2em;font-size:.85em}
+.classic .control{padding:.78em .95em .65em;gap:0;align-items:stretch}
+.classic .control:not(.editing) .right{width:50%;row-gap:.4em}
+.classic h1{font-size:1.42em;color:#262b31;line-height:1.25}
+.classic .editing h1{color:#6c757d}
+.classic .left>.row{margin-top:.58em;gap:.35em}
+.classic .left>.row button{font-weight:500;text-transform:uppercase;font-size:.94em;padding:.48em .83em;border-radius:0;color:var(--accent)}
+.classic .left>.row .primary{background:var(--accent);color:white}
+.classic .left>.row .primary:hover{background:#00696d}
+.classic .search{padding:0 0 .22em;gap:.25em;border-bottom-color:#879195}
+.classic .search span{font-size:.97em;display:flex;align-items:center;gap:.3em;padding:0 .15em 0 0;background:#f8f9fa;border:1px solid #c9cdd0}
+.classic .search span>svg{background:var(--top);padding:.25em;width:1.28em;height:1.55em;fill:white;color:white}
+.classic .search span button{padding:0}
+.classic .search span button svg{width:1em}
+.classic .search input{padding:0}
+.classic .search input::placeholder,.classic .name input::placeholder{color:#bcbfc3}
+.classic .filters button,.classic .pager{font-size:.95em}
+.classic .filters button{gap:.2em;padding:.48em .72em}
+.classic .filters svg{width:.92em;fill:currentColor}
+.classic .pager button{border:1px solid transparent;padding:.5em}
+.classic .pager button[aria-pressed=true]{color:#101214;border-color:#d9dce0}
+.classic .pager button[aria-pressed] svg{fill:currentColor}
+.classic .cards:not(.table){gap:.45em 1.2em}
+.classic main{padding:.75em 1em}
+.classic .cards:not(.table) .card{padding:.58em 2.4em .58em .58em;gap:1em;min-height:6.9em}
+.classic .card strong{color:#111;font-weight:500}
+.classic .card small,.classic .card span.price{font-size:1em;margin:0;color:#4a5056;line-height:1.55}
+.classic .cards:not(.table) .photo,.classic .cards:not(.table) .placeholder{width:5em;height:5em;object-position:top}
+.classic article .star{top:.25em;right:.25em}
+.classic article .star svg{width:1.25em;height:1.25em}
+.classic .table article .star{top:50%;right:40px}
+.classic .cards:not(.table) article .share{opacity:0}
+.classic article:focus-within .share,.classic .cards:not(.table) article:hover .share,.classic .cards:not(.table) article:focus-within .share{opacity:1}
+.classic .actions{padding:.2em 1em}
+.classic .actions button{font-size:.95em;text-transform:uppercase;padding:.42em .8em}
+.classic .actions svg{display:none}
+.classic .workspace{grid-template-columns:65.5% 34.5%;min-height:calc(100vh - 12em)}
+.classic #record{margin:.8em 1.35em 1em 1em}
+.classic .stats{justify-content:stretch}
+.classic .stats button{flex:1;min-width:0;min-height:3.7em;padding:.25em .4em;gap:.5em;font-size:.9em;text-align:left;white-space:normal}
+.classic .stats b{font-size:1em;font-weight:400;color:inherit}
+.classic .stats svg{width:1.85em;height:1.85em}
+.classic .sheet{padding:1.7em 1.25em}
+.classic .identity{position:relative;min-height:8.4em}
+.classic .identity>div:first-child{max-width:75%}
+.classic .identity .name{max-width:85%;border:0;margin-bottom:1.1em}
+.classic .name .star{padding:0 .45em 0 0}
+.classic .name svg{width:2.2em;height:2.2em}
+.classic .name input{font-size:2.15em;line-height:1.2;border-bottom:1px solid #555;padding:.06em 0}
+.classic .imagebox>button{border:1px solid var(--line)}
+.classic .imagebox .photo,.classic .imagebox .placeholder{width:6.8em;height:6.8em;background:white}
+.classic .imagebox .placeholder svg{width:70%;height:70%;color:#c5c7ca}
+.classic .imagebox>button>svg{background:#bfc3c7;color:white;border-radius:50%}
+.classic .imagebox>.row{position:absolute;right:0;bottom:-.5em}
+.classic .checks{font-size:.96em}
+.classic .tabs{margin:0 -1.25em 1em;padding-left:1.25em}
+.classic .tabs button{font-size:.92em;border:1px solid var(--line);border-bottom:none;padding:.62em .9em;background:#fafafa;color:#5c636a}
+.classic .tabs button[aria-pressed=true]{background:white;color:#172025}
+.classic .columns{grid-template-columns:46% 46%;gap:5%}
+.classic .field{gap:.8em;margin-bottom:.25em}
+.classic .field span{width:33%;font-size:.96em;font-weight:500;color:#0b1216}
+.classic .field input,.classic .field select,.classic textarea{padding:.12em .1em;font-size:.96em;line-height:1.45}
+.classic .field select{height:1.75em}
+.od-help{margin:.35em 0 1em 36%;font-size:.91em;color:#747c84;font-style:italic}
+.classic .area{margin-top:2.25em}
+.classic .area textarea{margin-top:.55em;border-top:1px solid var(--line)}
+.classic aside{padding:0}
+.od-chatter{padding:.3em .25em;color:#6c7479;display:flex;flex-wrap:wrap}
+.od-chatter button{padding:.32em .6em}
+.od-chatter button:last-child{margin-left:auto}
+.classic aside h3{justify-content:center;font-weight:500;font-size:1em;margin:1.45em 1em}
+.classic aside h3 svg{display:none}
+.classic aside h3:before,.classic aside h3:after{content:'';height:1px;background:#ddd;flex:1}
+.classic aside .event{padding:.5em 1em .5em 3.7em;position:relative;background:#f8f9fa;border:none}
+.classic aside .event:before{content:'MW';position:absolute;left:.8em;top:.5em;background:#714b67;color:white;border-radius:50%;display:grid;place-items:center;width:2.4em;height:2.4em;font-size:.85em}
+.classic aside strong{display:block;font-weight:500}
+.classic aside .note{padding:1em;font-size:.9em}
+@media(max-width:1200px){.classic .company{display:none}.classic .stats button{font-size:.8em}.classic .stats svg{display:none}.classic .columns{grid-template-columns:1fr;gap:0}}
+@media(max-width:960px){.classic .od-nav{display:none}.classic .control:not(.editing) .right{width:100%}.classic .control{flex-direction:column;gap:10px}.classic .workspace{display:block}}
+@media(max-width:660px){.classic header{height:auto}.classic .identity>div:first-child{max-width:65%}.classic .identity .name{max-width:100%}.classic .name input{font-size:1.4em}.classic .imagebox .photo,.classic .imagebox .placeholder{width:5em;height:5em}.classic .stats button{min-width:76px}.classic .cards:not(.table){grid-template-columns:1fr}.classic .tabs{margin-top:1em}.classic .field span{width:40%}}
+@media(hover:none){.classic .cards:not(.table) article .share{opacity:1}}

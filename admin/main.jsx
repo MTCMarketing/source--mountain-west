@@ -7,6 +7,7 @@ import '@fontsource-variable/dm-sans'
 import {categories} from '../src/data'
 import Share from './Share'
 import './style.css'
+import './classic.css'
 
 const tabs=['General Information','Attributes & Variants','Sales','Purchase','Inventory','Accounting']
 const money=n=>n===''?'On request':new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n)
@@ -118,7 +119,18 @@ function App(){
  }
  return <div className={modern?'app modern':'app classic'}>
  <header><button className="brand" onClick={()=>open(null)}>{modern?<Boxes/>:<Grid3X3/>} Inventory</button>
+ {!modern&&<><button className="od-nav" onClick={()=>{if(!dirty){open(null);pick('Active');view(false)}else open(null)}}>Overview</button>
+ <div className="dropdown od-nav"><button aria-expanded={menu==='ops'} onClick={()=>popup(menu==='ops'?'':'ops')}>Operations</button>
+ {menu==='ops'&&<div className="choices">{['New product','Recently edited','Archived'].map((name,i)=><button key={name} disabled={dirty} onClick={()=>{popup('');if(i===0)open(blank(),true);else{open(null);pick(i===1?'Changed':'Archived')}}}>{name}</button>)}</div>}</div></>}
  <button className="active" onClick={()=>{open(null);if(!draft)pick("Active")}}>Products</button>
+ {!modern&&<>{[['Reporting',['By category','By product type','Missing prices']],['Configuration',['Grid view','List view','Our Mode']]].map(([title,options])=><div className="dropdown od-nav" key={title}>
+ <button aria-expanded={menu===title} onClick={()=>popup(menu===title?'':title)}>{title}</button>
+ {menu===title&&<div className="choices">{options.map((name,i)=><button key={name} disabled={dirty} onClick={()=>{
+ popup('');open(null)
+ if(title==='Reporting'){pick(i===2?'No price':'Active');view(true);if(i<2)groupBy(i?'Product Type':'Product Category')}
+ else if(i<2)view(i===1)
+ else{theme(true);localStorage.mwMode='modern'}
+ }}>{name}</button>)}</div>}</div>)}</>}
  <div className="switch" role="group" aria-label="Appearance">{[false,true].map(m=><button key={String(m)} aria-pressed={modern===m} onClick={()=>{theme(m);localStorage.mwMode=m?'modern':'classic'}}>{m?<Sparkles/>:<Table2/>}{m?'Our Mode':'Odoo Mode'}</button>)}</div>
  <span className="company"><Mountain/> Mountain West Products</span><span className="avatar">MW</span></header>
  <div className={modern&&!draft?'inventory-shell':''}>
@@ -130,7 +142,7 @@ function App(){
  <div className="row">{!draft?<button className="primary" disabled={!all} onClick={()=>open(blank(),true)}><Plus/>{modern?'New product':'Create'}</button>:editing?<><button disabled={busy} key="save" className="primary" form="record" type="submit">{busy?'Saving…':'Save'}</button><button disabled={busy} onClick={()=>{setDraft(saved||null);edit(false)}}>Discard</button></>:<><button key="edit" type="button" className="primary" onClick={()=>edit(true)}>Edit</button><button onClick={()=>open(blank(),true)}>Create</button></>}</div>
  </div>
  <div className="right">
- {!draft&&<><div className="search">{modern?<Search/>:<span>Products</span>}<input ref={search} aria-label="Search products" value={q} placeholder={modern?'Search products, references or barcodes':'Search…'} onChange={e=>{query(e.target.value);turn(0)}}/>{q?<button aria-label="Clear search" onClick={()=>{query('');turn(0)}}><X/></button>:modern?<kbd>/</kbd>:<Search/>}</div>
+ {!draft&&<><div className="search">{modern?<Search/>:<span><Filter/>Products<button aria-label="Reset filters" onClick={()=>pick('Active')}><X/></button></span>}<input ref={search} aria-label="Search products" value={q} placeholder={modern?'Search products, references or barcodes':'Search…'} onChange={e=>{query(e.target.value);turn(0)}}/>{q?<button aria-label="Clear search" onClick={()=>{query('');turn(0)}}><X/></button>:modern?<kbd>/</kbd>:<Search/>}</div>
  <div className="row filters">{dropdown('Filters',Filter,['Active','Archived','Can be sold','Can be purchased','Changed','No price','No image',...categories],filter,select)}
  {dropdown('Group By',Layers,['None','Product Category','Product Type'],group,groupBy)}
  <button aria-pressed={stars} className={stars?'selected':''} onClick={()=>{favorites(!stars);turn(0)}}><Star/>Favorites</button>
@@ -145,22 +157,22 @@ function App(){
  Object.entries(groups).map(([name,items])=><section key={name}>{name&&<h3>{name}</h3>}
  <div className={list?'cards table':'cards'}>{items.map(p=><article key={p.id}>
  <button className="card" onClick={()=>open(p)}><Photo item={p}/><div>
- <strong>{p.name}</strong><small>{p.reference?'['+p.reference+'] ':''}{p.category}</small>
+ <strong>{p.name}</strong>{modern||list?<small>{p.reference?'['+p.reference+'] ':''}{p.category}</small>:<>{p.reference&&<small>[{p.reference}]</small>}{p.variants.length>1&&<small>{p.variants.length} Variants</small>}</>}
  <span className="price">{!modern&&'Price: '}<b>{money(p.price)}</b>{modern&&p.unit&&p.price!==''&&p.unit!=='Units'&&<em> / {p.unit}</em>}</span>
- <small className="availability">{p.archived?'Archived':p.quantity!==''?'On hand: '+p.quantity+' '+p.unit:p.variants.length>1?p.variants.length+' variants':p.type}</small>
+ {(modern||list||p.archived||p.quantity!=='')&&<small className="availability">{p.archived?'Archived':p.quantity!==''?'On hand: '+p.quantity+' '+p.unit:p.variants.length>1?p.variants.length+' variants':p.type}</small>}
  </div></button>
  {modern&&<button className="edit-now" aria-label={'Edit '+p.name} onClick={()=>open(p,true)}><Pencil/>Edit</button>}
  <Favorite item={p} click={()=>persist({...p,favorite:!p.favorite},false)}/>
  {p.image&&<button title="Share image" className="share" aria-label={'Share '+p.name} onClick={()=>share(p)}><Share2/>{modern&&<span>Share</span>}</button>}
  </article>)}</div></section>)}
- </main>:<Editor {...{draft,editing,patch,tab,showTab,share,notice,persist,busy}}/>}
+ </main>:<Editor {...{draft,modern,edit,editing,patch,tab,showTab,share,notice,persist,busy}}/>}
  </div></div>
  {sharing&&<Share item={sharing} close={()=>share(null)}/>}
  {message&&<div role="status" className="toast">{message}</div>}
  </div>
 }
 
-function Editor({draft:p,editing,patch,tab,showTab,share,notice,persist,busy}){
+function Editor({draft:p,modern,edit,editing,patch,tab,showTab,share,notice,persist,busy}){
  const input=useRef()
  function field(label,key,kind='text',options){
  const props={value:p[key]??'',disabled:!editing,onChange:e=>{
@@ -187,14 +199,17 @@ function Editor({draft:p,editing,patch,tab,showTab,share,notice,persist,busy}){
  }
  return <>
  <div className="actions row">
- <button onClick={()=>window.print()}><Printer/>Print label</button>
- <button onClick={()=>showTab('Inventory')}><Boxes/>Inventory</button>
+ <button onClick={()=>window.print()}><Printer/>{modern?'Print label':'Print Labels'}</button>
+ <button onClick={()=>{if(!modern)edit(true);showTab('Inventory')}}><Boxes/>{modern?'Inventory':'Update Quantity'}</button>
+ {!modern&&<button onClick={()=>{edit(true);showTab('Purchase')}}>Purchase</button>}
  <button disabled={!p.image} onClick={()=>share(p)}><Share2/>Share image</button>
  {p.id&&!editing&&<button disabled={busy} onClick={()=>persist({...p,archived:!p.archived})}><Archive/>{p.archived?'Restore':'Archive'}</button>}
  </div>
  <div className="workspace">
  <form id="record" onSubmit={submit}><div className="stats">
+ {!modern&&<button type="button" onClick={()=>showTab('Attributes & Variants')}><List/><span><b>{p.variants.length}</b>Extra Prices</span></button>}
  {[[Package,p.variants.length||1,'Variants',1],[Boxes,p.quantity===''?'—':p.quantity,'On hand',4],[Mountain,money(p.price),'Sales price',0]].map(([Icon,value,title,i])=><button type="button" key={title} onClick={()=>showTab(tabs[i])}><Icon/><span><b>{value}</b>{title}</span></button>)}
+ {!modern&&<>{[[Archive,'Purchase'],[Tag,'Sales'],[Table2,'Accounting']].map(([Icon,title])=><button key={title} type="button" onClick={()=>showTab(title)}><Icon/>{title}</button>)}</>}
  </div>
  <div className="sheet">
  <div className="identity">
@@ -211,10 +226,11 @@ function Editor({draft:p,editing,patch,tab,showTab,share,notice,persist,busy}){
  {tab===tabs[0]&&<><div className="columns"><div>
  {field('Product Type','type','text',['Consumable','Storable Product','Service'])}
  {field('Invoicing Policy','billing','text',['Ordered quantities','Delivered quantities'])}
+ {!modern&&<p className="od-help">Storable products are physical items whose stock you can track. {p.billing==='Delivered quantities'?'Invoice based on the quantity delivered.':'Invoice based on the quantity ordered.'}</p>}
  {field('Unit of Measure','unit')}
  {field('Botanical Name','latin')}
  </div><div>
- {field('Sales Price ($)','price','number')}
+ {field(modern?'Sales Price ($)':'Sales Price','price','number')}
  {field('Customer Taxes (%)','tax','number')}
  {field('Cost ($)','cost','number')}
  {field('Product Category','category','text',categories)}
@@ -230,10 +246,12 @@ function Editor({draft:p,editing,patch,tab,showTab,share,notice,persist,busy}){
  {tab===tabs[4]&&<>{field('On Hand','quantity','number')}{field('Storage Location','location')}{field('Tracking','tracking','text',['No tracking','By lots','By serial number'])}{field('Weight (lb)','weight','number')}{field('Volume (ft³)','volume','number')}</>}
  {tab===tabs[5]&&<>{field('Income Account','income')}{field('Expense Account','expense')}</>}
  </div></form>
- <aside><div className="record-preview"><h4>Product overview</h4><Photo item={p}/><h2>{p.name||'New product'}</h2><small>{p.category}</small><p>{money(p.price)}{p.unit&&p.price!==''?' / '+p.unit:''}</p>
- <button disabled={!p.image} onClick={()=>share(p)}><Share2/>Share image</button></div><h3><Clock/>Activity</h3>
+ <aside>
+ {!modern&&<div className="od-chatter"><button onClick={()=>{edit(true);showTab(tabs[0]);requestAnimationFrame(()=>document.querySelector('#record textarea')?.focus())}}>Log note</button><button onClick={()=>showTab('Sales')}>Product images</button><button disabled={!p.image} onClick={()=>share(p)}><Share2/>Share</button></div>}
+ <div className="record-preview"><h4>Product overview</h4><Photo item={p}/><h2>{p.name||'New product'}</h2><small>{p.category}</small><p>{money(p.price)}{p.unit&&p.price!==''?' / '+p.unit:''}</p>
+ <button disabled={!p.image} onClick={()=>share(p)}><Share2/>Share image</button></div><h3><Clock/>{modern?'Activity':p.history.length?'Activity history':'Today'}</h3>
  {p.history.map((h,i)=><div className="event" key={i}><small>{new Date(h.date).toLocaleString()}</small><p>{h.text}</p></div>)}
- {!p.history.length&&<div className="event">{p.id?'Imported from Mountain West Products.':'Creating a new product…'}</div>}
+ {!p.history.length&&<div className="event">{!modern&&<strong>Mountain West Products</strong>}{p.id?'Imported from Mountain West Products.':'Creating a new product…'}</div>}
  <div className="note"><b>Local inventory</b><p>Changes stay in this workspace. The live store and Odoo are unchanged.</p></div></aside></div>
  <div className="print"><Photo item={p}/><h2>{p.name}</h2>{p.reference} · {money(p.price)} / {p.unit}</div></>
 }
