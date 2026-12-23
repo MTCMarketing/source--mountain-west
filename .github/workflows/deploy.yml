@@ -1,0 +1,192 @@
+# Universal 5.3 – Astro static sites
+# [deploy:live] [deploy:prev] [deploy:false] (choose one)
+# [deploy:mock] [subdomain:bravo-roofing-v4] or [deploy:mock] [domain:demo.example.com]
+# Read tests: auth-live, auth-prev, auth-mock (same mock domain tags)
+# Deployments force-push main in a dedicated destination repository.
+name: Build and Deploy Astro
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      deploy_target:
+        description: Deployment target
+        required: true
+        type: choice
+        options: [live, prev, auth-live, auth-prev, mock, auth-mock]
+      mock_domain:
+        description: Mock subdomain or full hostname
+        required: false
+        type: string
+permissions:
+  contents: read
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Decide deployment target
+        id: target
+        env:
+          MESSAGE: ${{ github.event.head_commit.message || '' }}
+          MANUAL: ${{ inputs.deploy_target }}
+          MOCK_INPUT: ${{ inputs.mock_domain }}
+          LIVE_DEPLOY_REPO: ${{ vars.LIVE_DEPLOY_REPO }}
+          LIVE_WEBSITE_DOMAIN: ${{ vars.LIVE_WEBSITE_DOMAIN }}
+          PREV_DEPLOY_REPO: ${{ vars.PREV_DEPLOY_REPO }}
+          PREV_WEBSITE_DOMAIN: ${{ vars.PREV_WEBSITE_DOMAIN }}
+          PREV_REPO_EXISTS: ${{ vars.PREV_REPO_EXISTS }}
+          MOCK_DEPLOY_REPO: ${{ vars.MOCK_DEPLOY_REPO }}
+          MOCK_BASE_DOMAIN: ${{ vars.MOCK_BASE_DOMAIN }}
+          MOCK_REPO_EXISTS: ${{ vars.MOCK_REPO_EXISTS }}
+        shell: python
+        run: |
+          import os, re
+          env = os.environ
+          manual = env["GITHUB_EVENT_NAME"] == "workflow_dispatch"
+          msg = env["MESSAGE"]
+          def require(ok, error):
+              if not ok:
+                  raise SystemExit(error)
+          def output(**values):
+              with open(env["GITHUB_OUTPUT"], "a") as f:
+                  for key, value in values.items():
+                      print(f"{key}={value}", file=f)
+                      print(f"{key}={value}")
+          if manual:
+              mode = env["MANUAL"]
+          else:
+              tags = re.findall(r"\[deploy:([^\]\n]*)\]", msg, re.I)
+              require(len(tags) == len(re.findall(r"\[deploy:", msg, re.I)) <= 1,
+                      "Malformed or multiple deployment tags")
+              mode = tags[0].lower() if tags else "false"
+              if mode == "false":
+                  output(action="skip")
+                  raise SystemExit(0)
+          require(re.fullmatch(r"(auth-)?(live|prev|mock)", mode), "Unknown deployment target")
+          kind = mode.split("-")[-1].upper()
+          if kind != "LIVE":
+              require(env[kind+"_REPO_EXISTS"] == "true", kind+" repository disabled")
+          repo = env[kind+"_DEPLOY_REPO"].strip()
+          match = re.fullmatch(r"(?:git@github\.com:|ssh://git@github\.com/)([\w-]+)/([\w.-]+)", repo, re.ASCII)
+          require(match, "Expected GitHub SSH URL such as git@github.com:owner/repo.git")
+          owner, name = match.groups()
+          name = name.removesuffix(".git")
+          require(name and name not in (".","..") and
+                  f"{owner}/{name}".lower() != env["GITHUB_REPOSITORY"].lower(),
+                  "Use a separate deployment repository")
+          label = r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?"
+          if kind == "MOCK":
+              if manual:
+                  value = env["MOCK_INPUT"].strip().lower()
+                  sub = "." not in value
+              else:
+                  pairs = re.findall(r"\[(subdomain|domain):([^\]\n]*)\]", msg, re.I)
+                  require(len(pairs) == len(re.findall(r"\[(?:subdomain|domain):", msg, re.I)) == 1,
+                          "Supply exactly one [subdomain:name] or [domain:demo.example.com]")
+                  sub = pairs[0][0].lower() == "subdomain"
+                  value = pairs[0][1].strip().lower()
+              if sub:
+                  require(re.fullmatch(label, value), "Invalid or missing mock subdomain")
+                  domain = value+"."+env["MOCK_BASE_DOMAIN"].strip().lower()
+              else:
+                  domain = value
+          else:
+              domain = env[kind+"_WEBSITE_DOMAIN"].strip().lower()
+          require(len(domain) <= 253 and re.fullmatch(rf"(?:{label}\.)+[a-z]{{2,63}}", domain),
+                  "Expected hostname without scheme or path")
+          pages = kind == "PREV" or domain.endswith(".github.io")
+          base = f"/{name}/" if pages and name.lower() != owner.lower()+".github.io" else "/"
+          output(mode=mode, action="auth" if mode.startswith("auth-") else "deploy",
+                 repo=repo, domain=domain, base=base, url="https://"+domain+base,
+                 cname="" if pages else domain, secret="ACTIONS_DEPLOY_"+kind)
+
+      - name: Deployment skipped
+        if: steps.target.outputs.action == 'skip'
+        run: echo "No deployment requested."
+
+      - uses: actions/checkout@v4
+        if: steps.target.outputs.action == 'deploy'
+        with:
+          persist-credentials: false
+
+      - name: Select highest numeric version or repository root
+        id: project
+        if: steps.target.outputs.action == 'deploy'
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir=$(find . -maxdepth 1 -mindepth 1 -type d -printf '%f\n' |
+            awk '/^[0-9]+(\.[0-9]+)*$/' | sort -V | tail -1)
+          dir=${dir:-.}
+          for file in package.json package-lock.json; do
+            test -f "$dir/$file" || { echo "Missing $dir/$file"; exit 1; }
+          done
+          echo "dir=$dir" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v4
+        if: steps.target.outputs.action == 'deploy'
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ${{ steps.project.outputs.dir }}/package-lock.json
+
+      - name: Install and build static Astro site
+        if: steps.target.outputs.action == 'deploy'
+        working-directory: ${{ steps.project.outputs.dir }}
+        shell: bash
+        env:
+          DOMAIN: ${{ steps.target.outputs.domain }}
+          BASE: ${{ steps.target.outputs.base }}
+          CNAME: ${{ steps.target.outputs.cname }}
+        run: |
+          set -euo pipefail
+          npm ci --legacy-peer-deps
+          ./node_modules/.bin/astro build --site "https://$DOMAIN" --base "$BASE" --outDir dist
+          test -f dist/index.html || { echo "Expected static dist/index.html"; exit 1; }
+          rm -f dist/CNAME
+          if [[ -n "$CNAME" ]]; then printf '%s\n' "$CNAME" > dist/CNAME; fi
+          touch dist/.nojekyll
+
+      - name: Test repository access or publish dist
+        if: steps.target.outputs.action == 'deploy' || steps.target.outputs.action == 'auth'
+        shell: bash
+        env:
+          KEY: ${{ secrets[steps.target.outputs.secret] }}
+          REPO: ${{ steps.target.outputs.repo }}
+          MODE: ${{ steps.target.outputs.mode }}
+          ACTION: ${{ steps.target.outputs.action }}
+          PROJECT: ${{ steps.project.outputs.dir }}
+          URL: ${{ steps.target.outputs.url }}
+        run: |
+          set -euo pipefail
+          test -n "$KEY" || { echo "Missing deployment key for $MODE"; exit 1; }
+          temp=$(mktemp -d)
+          trap 'rm -rf "$temp"' EXIT
+          umask 077
+          printf '%s\n' "$KEY" > "$temp/key"
+          unset KEY
+          curl -fsSL https://api.github.com/meta |
+            jq -er '.ssh_keys[] | "github.com " + .' > "$temp/hosts"
+          export GIT_SSH_COMMAND="ssh -i $temp/key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$temp/hosts"
+          if [[ "$ACTION" == auth ]]; then
+            git ls-remote "$REPO" HEAD >/dev/null
+            result="Read access verified. No deployment performed."
+          else
+            cd "$PROJECT/dist"
+            test ! -e .git
+            git init -b main
+            git config user.name github-actions
+            git config user.email github-actions@github.com
+            git add --all --force
+            git commit -m "Deploy $MODE from $GITHUB_REPOSITORY at $GITHUB_SHA"
+            git push --force "$REPO" HEAD:refs/heads/main
+            result="Build pushed to main."
+          fi
+          {
+            echo "## Astro $MODE"
+            echo "$result"
+            echo
+            echo "- Source: $GITHUB_REPOSITORY @ $GITHUB_SHA"
+            echo "- Repository: $REPO"
+            echo "- Website: $URL"
+          } >> "$GITHUB_STEP_SUMMARY"
