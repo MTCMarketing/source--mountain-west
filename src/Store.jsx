@@ -1,3 +1,4 @@
+import {useLocal} from './local'
 import {ProductSearch} from './Search'
 import React,{useEffect,useRef,useState} from 'react'
 import {Heart,Search,ShoppingBag,Menu,X,Eye,ArrowRight,ChevronLeft,ChevronRight,ZoomIn,Star} from 'lucide-react'
@@ -50,6 +51,8 @@ function Wish({p,saved}){
  }}><Heart fill={on?'currentColor':'none'}/></button>
 }
 export function ProductGrid({items}){
+ const local=useLocal()
+ if(local?.changed.size)items=items.map(p=>local.changed.has(p.slug)?local.items.find(x=>x.slug===p.slug):p).filter(Boolean)
  const [selected,select]=useState(null)
  const saved=useData('wishlist',[])
  const modal=useRef(null)
@@ -78,6 +81,7 @@ export function ProductGrid({items}){
  </dialog></>
 }
 export function Wishlist(){
+ const products=useLocal()?.items||[]
  const saved=useData('wishlist',null)
  if(!saved)return <div className="skeleton"/>
  return saved.length?<ProductGrid items={products.filter(p=>saved.includes(p.slug))}/>:<div className="empty"><Heart/><h2>Your wishlist is empty</h2><p>Tap the heart on a product to save it here.</p><a className="btn" href="/shop/">Shop products</a></div>
@@ -111,4 +115,28 @@ export function Purchase({p,close}){
 }
 export function Reviews({p}){
  return <details><summary>Customer reviews</summary><p>No published reviews for this product yet.</p><a className="under" href={'/contact/?topic=feedback&item='+encodeURIComponent(p.name)}>Share feedback with the team →</a></details>
+}
+
+export function LocalProduct({original}){
+ const local=useLocal()
+ const id=original||new URLSearchParams(location.search).get('id')
+ const p=local?.items.find(x=>x.slug===id)
+ useEffect(()=>{
+  if(!local)return
+  if(original){
+   const base=document.querySelector('#original-product')
+   if(base)base.hidden=local.changed.has(id)
+  }
+  if(p)document.title=p.name+' · Mountain West Products'
+ },[local,id])
+ if(original&&!local?.changed.has(id))return null
+ if(!local)return <div className="wrap">Loading product…</div>
+ if(!p)return <section className="wrap empty"><h1>Product unavailable</h1><p>Local products are available only in the browser where you saved them.</p><a href="/shop/" className="btn">Browse products</a></section>
+ return <section className="wrap">
+ <div className="detail"><Gallery key={p.images[0]} p={p}/><article>
+ <b>{categories[p.c]}</b><h1>{p.name}</h1><em>{p.latin}</em>
+ <p style={{whiteSpace:'pre-wrap'}}>{p.description}</p>
+ <Purchase key={JSON.stringify(p.prices)} p={p}/>
+ <div className="row"><a href="/shop/">← All products</a><a href="/admin/">Manage products →</a></div>
+ </article></div></section>
 }

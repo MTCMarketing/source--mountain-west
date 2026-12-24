@@ -1,3 +1,4 @@
+import {useLocal} from './local'
 ﻿import React,{useId,useRef,useState} from 'react'
 import {Search,ArrowRight} from 'lucide-react'
 import {searchProducts} from './productSearchIndex.js'
@@ -13,7 +14,8 @@ export function ProductSearch({mode='home',value,onChange,results}){
  const shop=mode==='shop',header=mode==='header'
  const q=value??text
  const hasText=!!q.trim()
- const matches=results??searchProducts(q)
+ const local=useLocal()
+ const matches=results??searchProducts(q,undefined,local?.items)
  const options=matches.slice(0,5)
  const visible=(open||header)&&(hasText||header)
  function update(s){
@@ -40,7 +42,7 @@ export function ProductSearch({mode='home',value,onChange,results}){
  {shop&&<label htmlFor={id+'-field'}>Search</label>}
  <form action="/shop/" role="search" onSubmit={submit}>
  <input ref={input} id={id+'-field'} type="search" autoComplete="off" name="q" maxLength={100} role="combobox" aria-expanded={visible} aria-autocomplete="list" aria-controls={visible?id:undefined} aria-activedescendant={visible&&options[active]?id+'-'+active:undefined}
- aria-label={shop?'Find a product':header?'Search products':'Search catalog'} placeholder={shop?'Search name or plant':header?'Try “arnica” or “salve”':'Search '+products.length+' products'}
+ aria-label={shop?'Find a product':header?'Search products':'Search catalog'} placeholder={shop?'Search name or plant':header?'Try “arnica” or “salve”':'Search '+(local?.items.length??products.length)+' products'}
  value={q} onChange={e=>update(e.target.value)} onFocus={()=>toggle(true)} onClick={()=>toggle(true)} onKeyDown={keys}/>
  <button aria-label="Submit search"><Search/></button>
  {visible&&<div className="suggestions">

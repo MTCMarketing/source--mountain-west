@@ -2,7 +2,7 @@
 import data from '../../details.json'
 import {money} from '../../commerce'
 import Layout from '../../Layout.astro'
-import {Gallery,Purchase,Reviews,ProductGrid} from '../../Store.jsx'
+import {LocalProduct,Gallery,Purchase,Reviews,ProductGrid} from '../../Store.jsx'
 import {categories,paths} from '../../data'
 import products from '../../products.json'
 export function getStaticPaths(){return products.map(p=>({params:{slug:p.slug},props:{p}}))}
@@ -34,7 +34,8 @@ const description=descriptions[p.slug]||[
 ---
 <Layout title={p.name}>
 
-<section class="wrap">
+<LocalProduct original={p.slug} client:only="react"/>
+<section class="wrap" id="original-product">
 
 <div class="detail">
 <Gallery client:load p={p}/>

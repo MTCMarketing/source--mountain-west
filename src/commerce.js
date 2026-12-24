@@ -1,13 +1,14 @@
+import {lookup,useLocal} from './local'
 import details from './details.json'
 import {useState,useEffect} from 'react'
 import products from './products.json'
-export const url=p=>'/product/'+p.slug+'/'
+export const url=p=>p.local?'/product/local/?id='+encodeURIComponent(p.slug):'/product/'+p.slug+'/'
 export const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n/100)
 export const ids=new Map(products.map((p,i)=>[p.slug,i]))
-export const find=slug=>products[ids.get(slug)]
+export const find=slug=>lookup(slug)??products[ids.get(slug)]
 export function offer(p,size=0){
  const i=ids.get(p.slug)
- const data=details[p.slug]
+ const data=p.local?p:details[p.slug]
  const sizes=data?.sizes||[]
  const original=data?.prices[size]??null
  return {sizes,colors:[],original,price:original,stock:original?999:0}
@@ -20,6 +21,7 @@ export function save(key,value){
  window.dispatchEvent(new Event('mw-change'))
 }
 export function useData(key,initial){
+ const local=useLocal()
  const [value,set]=useState(initial)
  useEffect(()=>{
   const sync=()=>set(read(key,initial))
@@ -28,6 +30,7 @@ export function useData(key,initial){
   window.addEventListener('storage',sync)
   return ()=>{window.removeEventListener('mw-change',sync);window.removeEventListener('storage',sync)}
  },[key])
+ if(key==="cart")return local?value?.filter(x=>local.items.some(p=>p.slug===x.slug&&offer(p,x.size).stock)):initial
  return value
 }
 export function notify(message){window.dispatchEvent(new CustomEvent('mw-toast',{detail:message}))}

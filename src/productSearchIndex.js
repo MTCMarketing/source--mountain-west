@@ -4,13 +4,14 @@ import {categories} from './data.js'
 
 const normalize=s=>s.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f'’]/g,'').replace(/[^a-z0-9]+/g,' ').trim()
 const aliases=['tincture singles','formula blends blend','topical skincare','supplies equipment','classes class education','cooking extracts extract']
-const index=products.map(p=>{
+function entry(p){
  const name=normalize(p.name)
- const latin=normalize(details[p.slug]?.latin||'')
+ const latin=normalize(p.latin||details[p.slug]?.latin||'')
  const primary=normalize([name,latin,details[p.slug]?.title||''].join(' '))
  const extra=normalize([p.c===2?'':categories[p.c],aliases[p.c],p.c===4&&name.includes('walk')?'herb walks':'',p.c===0&&name.includes('root')?'roots':''].join(' '))
  return {p,name,latin,primary,words:[...new Set(primary.split(' '))],tags:extra.split(' ')}
-})
+}
+const index=products.map(entry)
 // Bounded edit distance with adjacent letter swaps.
 function similar(a,b){
  const limit=a.length>=8?2:1
@@ -36,9 +37,9 @@ function score(row,term){
  if(term.length>3&&term.endsWith('s')&&row.words.includes(term.slice(0,-1)))return 45
  return 0
 }
-export function searchProducts(query,allowed=()=>true){
+export function searchProducts(query,allowed=()=>true,items){
  const q=normalize(query)
- const pool=index.filter(row=>allowed(row.p))
+ const pool=(items?items.map(entry):index).filter(row=>allowed(row.p))
  if(!q)return pool.map(row=>row.p)
  const terms=[...new Set(q.split(' '))].slice(0,15)
  function rank(fuzzy){

@@ -1,7 +1,7 @@
 import {Pencil,Leaf,FlaskConical,Droplets,Wrench,BookOpen,Utensils,Tag,History,ArrowUpDown,ChevronDown} from 'lucide-react'
 import '@fontsource-variable/fraunces'
 import React,{useState,useEffect,useRef} from 'react'
-import {createRoot} from 'react-dom/client'
+import {inventory as api} from '../src/local'
 import {Grid3X3,Search,Star,ChevronLeft,ChevronRight,LayoutGrid,List,Filter,Layers,Plus,X,Share2,ImagePlus,Download,Copy,Upload,Package,Check,Clock,Archive,Printer,Mountain,Boxes,Camera,Trash2,Sparkles,Table2} from 'lucide-react'
 import '@fontsource-variable/dm-sans'
 import {categories} from '../src/data'
@@ -11,14 +11,8 @@ import './classic.css'
 
 const tabs=['General Information','Attributes & Variants','Sales','Purchase','Inventory','Accounting']
 const money=n=>n===''?'On request':new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n)
-const blank=()=>({name:'',category:categories[0],type:'Consumable',billing:'Ordered quantities',unit:'Units',company:'Mountain West Products',variants:[],sold:true,purchased:true,photos:[],history:[],image:'',price:''})
+const blank=()=>({name:'',category:categories[0],type:'Consumable',billing:'Ordered quantities',unit:'Units',company:'Mountain West Products',variants:[],sold:true,purchased:true,quantity:'',photos:[],history:[],image:'',price:''})
 const pageSize=24
-async function api(product){
- const response=await fetch('/api/products',product?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(product)}:{})
- const result=await response.json()
- if(!response.ok)throw Error(result.error)
- return result
-}
 function Photo({item}){
  return item.image?<img className="photo" src={item.image} alt={item.name}/>:<span className="placeholder"><ImagePlus/></span>
 }
@@ -52,7 +46,7 @@ function Sidebar({all,current,onPick}){
  </React.Fragment>)}
  </nav>
 }
-function App(){
+export default function App(){
  const [modern,theme]=useState(localStorage.mwMode!=='classic')
  const [all,setAll]=useState(null),[draft,setDraft]=useState(null),[editing,edit]=useState(false)
  const [q,query]=useState(''),[filter,select]=useState('Active'),[group,groupBy]=useState('None'),[stars,favorites]=useState(false)
@@ -90,7 +84,7 @@ function App(){
  setAll(prev=>item.id?prev.map(p=>p.id===result.id?result:p):[result,...prev])
  if(stay){setDraft(result);edit(false);notice('Product saved')}
  if(!item.id){query('');select('Active');favorites(false);turn(0)}
- }catch(e){notice(e.message)}finally{wait(false)}
+ }catch(e){notice(e.name==='QuotaExceededError'?'Browser storage is full. Try a smaller image.':e.message)}finally{wait(false)}
  }
  function patch(data){setDraft(prev=>({...prev,...data}))}
  const [order,sort]=useState('Default')
@@ -165,7 +159,7 @@ function App(){
  <Favorite item={p} click={()=>persist({...p,favorite:!p.favorite},false)}/>
  {p.image&&<button title="Share image" className="share" aria-label={'Share '+p.name} onClick={()=>share(p)}><Share2/>{modern&&<span>Share</span>}</button>}
  </article>)}</div></section>)}
- </main>:<Editor {...{draft,modern,edit,editing,patch,tab,showTab,share,notice,persist,busy}}/>}
+ </main>:<Editor key={draft.id||"new"} {...{draft,modern,edit,editing,patch,tab,showTab,share,notice,persist,busy}}/>}
  </div></div>
  {sharing&&<Share item={sharing} close={()=>share(null)}/>}
  {message&&<div role="status" className="toast">{message}</div>}
@@ -174,6 +168,8 @@ function App(){
 
 function Editor({draft:p,modern,edit,editing,patch,tab,showTab,share,notice,persist,busy}){
  const input=useRef()
+ const [advanced,expand]=useState(false)
+ const [reading,readPhoto]=useState(false)
  function field(label,key,kind='text',options){
  const props={value:p[key]??'',disabled:!editing,onChange:e=>{
  const value=e.target.value
@@ -184,21 +180,48 @@ function Editor({draft:p,modern,edit,editing,patch,tab,showTab,share,notice,pers
  return <label className={'field '+kind}><span>{label}</span>
  {options?<select {...props}>{options.map(x=><option key={x}>{x}</option>)}</select>:kind==='area'?<textarea rows="4" {...props}/>:<input type={kind} min={kind==='number'?0:undefined} step="0.01" {...props}/>}</label>
  }
- function file(e){
+ async function file(e){
  const photo=e.target.files[0];e.target.value=''
  if(!photo)return
- if(!['image/png','image/jpeg','image/webp'].includes(photo.type)||photo.size>5242880)return notice('Choose a PNG, JPEG or WebP image under 5 MB.')
- const reader=new FileReader()
- reader.onload=()=>patch({image:reader.result});reader.readAsDataURL(photo)
+ if(!['image/png','image/jpeg','image/webp'].includes(photo.type)||photo.size>25*1024*1024)return notice('Choose a PNG, JPEG or WebP under 25 MB.')
+ readPhoto(true)
+ try{
+  const bitmap=await createImageBitmap(photo)
+  const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height))
+  const canvas=document.createElement('canvas')
+  canvas.width=Math.max(1,Math.round(bitmap.width*scale))
+  canvas.height=Math.max(1,Math.round(bitmap.height*scale))
+  canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height)
+  bitmap.close()
+  patch({image:canvas.toDataURL('image/webp',.92)})
+ }catch{notice('Could not read that photo. Try another image.')}
+ finally{readPhoto(false)}
  }
  function variants(rows){patch({variants:rows,...rows.length&&{price:rows[0].price,unit:rows[0].size}})}
  function submit(e){
  e.preventDefault()
+ if(reading)return notice('Please wait for your photo.')
  if(p.variants.some(v=>!v.size.trim()||v.price==='')){showTab(tabs[1]);return notice('Fill in all variant sizes and prices.')}
- persist(p)
+ persist({...p,simple:modern&&!advanced&&(!p.id||!!p.simple)})
  }
+ if(modern&&editing&&(!p.id||p.simple)&&!advanced)return <form id="record" className="simple-create" onSubmit={submit}>
+ <div>
+ <input hidden type="file" accept="image/png,image/jpeg,image/webp" aria-label="Product image" ref={input} onChange={file}/>
+ <button className="choose-photo" type="button" disabled={reading} onClick={()=>input.current.click()}>
+ {p.image&&<img src={p.image} alt=""/>}<Camera/>{reading?'Preparing photo…':p.image?'Change photo':'Add photo'}</button>
+ <p>Saved only in this browser on this device.</p>
+ </div>
+ <div>
+ <label>Product name<input autoFocus id="name" required maxLength={150} placeholder="e.g. Wild Rose" value={p.name} onChange={e=>patch({name:e.target.value})}/></label>
+ {field('Price ($)','price','number')}
+ {field('Category','category','text',categories)}
+ {field('Description','description','area')}
+ <button className="primary" disabled={busy||reading}>{p.id?'Save changes':'Save product'}</button>
+ <button type="button" disabled={reading} onClick={()=>expand(true)}>More options</button>
+ </div></form>
  return <>
  <div className="actions row">
+ {!editing&&p.sold&&!p.archived&&<button className="primary" onClick={()=>location.assign('/product/local/?id='+encodeURIComponent(p.id))}>View product</button>}
  <button onClick={()=>window.print()}><Printer/>{modern?'Print label':'Print Labels'}</button>
  <button onClick={()=>{if(!modern)edit(true);showTab('Inventory')}}><Boxes/>{modern?'Inventory':'Update Quantity'}</button>
  {!modern&&<button onClick={()=>{edit(true);showTab('Purchase')}}>Purchase</button>}
@@ -220,6 +243,7 @@ function Editor({draft:p,modern,edit,editing,patch,tab,showTab,share,notice,pers
  <div className="imagebox">
  <input hidden type="file" accept="image/png,image/jpeg,image/webp" aria-label="Product image" ref={input} onChange={file}/>
  <button type="button" aria-label={editing?'Upload image':'Share product image'} disabled={!p.image&&!editing} onClick={()=>editing?input.current.click():share(p)}><Photo item={p}/>{editing&&<Camera/>}</button>
+ {editing&&<button type="button" disabled={reading} onClick={()=>input.current.click()}>{reading?"Preparing…":p.image?"Change photo":"Add photo"}</button>}
  {p.image&&<div className="row"><button type="button" onClick={()=>share(p)}><Share2/>Share</button>{editing&&<button type="button" aria-label="Clear image" onClick={()=>patch({image:''})}><X/></button>}</div>}
  </div></div>
  <div className="tabs">{tabs.map(t=><button type="button" key={t} aria-pressed={tab===t} onClick={()=>showTab(t)}>{t}</button>)}</div>
@@ -252,9 +276,6 @@ function Editor({draft:p,modern,edit,editing,patch,tab,showTab,share,notice,pers
  <button disabled={!p.image} onClick={()=>share(p)}><Share2/>Share image</button></div><h3><Clock/>{modern?'Activity':p.history.length?'Activity history':'Today'}</h3>
  {p.history.map((h,i)=><div className="event" key={i}><small>{new Date(h.date).toLocaleString()}</small><p>{h.text}</p></div>)}
  {!p.history.length&&<div className="event">{!modern&&<strong>Mountain West Products</strong>}{p.id?'Imported from Mountain West Products.':'Creating a new product…'}</div>}
- <div className="note"><b>Local inventory</b><p>Changes stay in this workspace. The live store and Odoo are unchanged.</p></div></aside></div>
+ <div className="note"><b>Local inventory</b><p>Changes appear in the shop in this browser only. Odoo is unchanged.</p></div></aside></div>
  <div className="print"><Photo item={p}/><h2>{p.name}</h2>{p.reference} · {money(p.price)} / {p.unit}</div></>
 }
-createRoot(document.getElementById('root')).render(<App/>)
-
-

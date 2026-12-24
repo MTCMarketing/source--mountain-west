@@ -313,3 +313,13 @@ kbd{padding:1px 7px;color:var(--muted);border:1px solid var(--line);border-radiu
  .content>*:not(.print){display:none}
  .content>.print{display:block}
 }
+
+#record.simple-create{display:grid;grid-template-columns:2fr 3fr;gap:32px;max-width:860px;margin:24px auto;padding:32px;background:white;border:1px solid #dae4dd;border-radius:18px;font-size:17px}
+.simple-create div{min-width:0}
+#record.simple-create label{display:block;margin-bottom:16px;font-size:17px;font-weight:600}
+#record.simple-create :is(input:not([hidden]),select,textarea){display:block;width:100%;margin-top:6px;font:inherit;font-weight:400;min-height:48px;padding:10px;border:1px solid #879e92;border-radius:8px}
+#record.simple-create button{min-height:48px;font-size:16px;padding:12px 18px}
+#record.simple-create .choose-photo{width:100%;min-height:220px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;background:#f0f6f1;color:#174b39;border:2px dashed #789487;border-radius:12px}
+.choose-photo img{width:100%;max-height:310px;object-fit:contain}
+.simple-create p{font-size:15px;line-height:1.5;color:#52665b}
+@media(max-width:650px){#record.simple-create{grid-template-columns:1fr;gap:8px;padding:16px;margin:10px}#record.simple-create .choose-photo{min-height:96px}}
